@@ -57,7 +57,6 @@ files = ["src/agent_py"]
 strict = true
 warn_unreachable = true
 pretty = true
-show_error_codes = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
