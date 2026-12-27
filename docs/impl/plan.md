@@ -22,11 +22,31 @@ required even when field trials are delayed.
 
 ### Scenario contracts -- `scenario-contracts`
 
+#### spike-ss-common
+
+- Serves: `scenario-contracts` -- [Candidate libraries](../design/spec.md#candidate-libraries)
+- Agent status: CLEAR
+- Research: yes
+- Dependencies: Read-only checkout of the pinned `ss-common` release.
+- User-visible outcome: Contributors know whether one contract source can generate Pydantic models,
+  JSON Schema and Parquet schemas for HSN Kit.
+- Scope boundary: One artifact and one closed list only. No production contract and no AGENTS.md
+  change without owner approval.
+- Data and artifact paths: Scratch branch, task record and `docs/impl/future-research.md` on a
+  negative result.
+- Execution path: Generate `observations.parquet` and the C10 cause-code list from one ODCS source
+  with the released `ss-common` tooling. Compare the output with hand-written JSON Schema and
+  Pydantic for the same fields.
+- Acceptance gates: Record a recommendation with evidence. Recommending adoption requires a
+  released tag and identical validation of valid and invalid fixtures. A negative result adds a
+  closed-research section with its reopening condition.
+- Documentation target: Task record and `docs/impl/current/contracts.md`.
+
 #### define-draft
 
 - Serves: `scenario-contracts` -- [Scenario contracts](../design/spec.md#scenario-and-run-contract)
 - Agent status: CLEAR
-- Requires: `personalize-template-project`
+- Requires: `decide-contract-source`
 - Dependencies: none.
 - User-visible outcome: An analyst can validate a draft and locate an offending field before scheduling.
 - Scope boundary: Closed versioned fields, units, defaults and references. Defer persistence.
@@ -123,11 +143,29 @@ required even when field trials are delayed.
 
 ### Reference profiles -- `reference-profiles`
 
+#### derive-f6
+
+- Serves: `reference-profiles` -- [F6](../design/spec.md#f6---computed-contacts-drive-the-decision)
+- Agent status: CLEAR
+- Dependencies: none.
+- User-visible outcome: A reviewer can check the F6 windows and service pattern before any engine
+  runs.
+- Scope boundary: Engine-free closed-form geometry for A6 and B6. Defer engine contacts and queue
+  counts to their owners.
+- Data and artifact paths: `src/hsn_kit/reference/`, `tests/reference/`, `tests/fixtures/profiles/f6/`.
+- Execution path: Compute two-body equatorial windows from the declared mu, Earth radius, rotation
+  rate, mask and phases at full precision. Classify each burst as served, unserved or within the
+  30 s margin. Emit the draft manifest values for the human freeze.
+- Acceptance gates: Reproduce the spec window table to 0.1 s, the 32.1 s closest boundary, the
+  served-burst lists and the satellite-0 removal. Reject a geometry whose boundary falls inside the
+  margin. Keep assumed windows at three decimals.
+- Documentation target: `docs/impl/current/profiles.md`.
+
 #### audit-profiles
 
 - Serves: `reference-profiles` -- [Reference profiles](../design/spec.md#reference-experiments)
 - Agent status: CLEAR
-- Requires: `freeze-profiles`
+- Requires: `freeze-profiles`, `freeze-f6`
 - Group audit: Use a fresh reviewer with a different model or reasoning effort for both
   [independent audits](../guide/delivery.md#independent-group-audits) of reference profiles.
 - Dependencies: Fresh reviewer with a different model or reasoning effort and the complete group evidence.
@@ -223,8 +261,9 @@ required even when field trials are delayed.
 - Execution path: Pin PyArrow and DuckDB. Serve manifest and bounded slices through CLI and HTTP.
   Exercise cached access, cleanup, expiry and backup restore.
 - Acceptance gates: Run `make test-integration` twice over one connected history. Keep referenced
-  files except at required expiry. Deny revoked reads. Corrupt or absent inputs block replay until
-  verified restore. Expiry retains only permitted provenance.
+  files. Mandatory expiry removes protected material and retains only permitted provenance. Deny
+  revoked reads. Corrupt or absent inputs block replay until verified restore. Expiry retains only
+  permitted provenance.
 - Documentation target: `docs/impl/current/runs.md`.
 
 #### audit-runs-spec
@@ -262,11 +301,31 @@ required even when field trials are delayed.
 
 ### Catalogue and revisions -- `catalogue-revisions`
 
+#### spike-kn-ontology
+
+- Serves: `catalogue-revisions` -- [Candidate libraries](../design/spec.md#candidate-libraries)
+- Agent status: CLEAR
+- Requires: `audit-contracts`
+- Research: yes
+- Dependencies: Read-only install of the pinned `kn-ontology` release in a scratch environment.
+- User-visible outcome: Contributors know whether kn-ontology can hold catalogue snapshots and
+  membership history without a second hashing rule.
+- Scope boundary: Mapping and measurement only. No production dependency.
+- Data and artifact paths: Scratch branch, task record and `docs/impl/future-research.md` on a
+  negative result.
+- Execution path: Map one membership assertion and one element record with publication, acquisition
+  and validity times to source snapshots and qualified statements. Compare its canonical JSON with
+  RFC 8785 for the same record. Measure the install size and import cost of rdflib.
+- Acceptance gates: Record adopt or reject with evidence. Adopt requires lossless round trips,
+  retained conflicts and a stated hashing rule that keeps HSN revision hashes RFC 8785. A negative
+  result adds a closed-research section with its reopening condition.
+- Documentation target: Task record and `docs/impl/current/catalogue.md`.
+
 #### identify-objects
 
 - Serves: `catalogue-revisions` -- [Catalogue and revisions](../design/spec.md#c01---catalogue-and-revisions)
 - Agent status: CLEAR
-- Requires: `audit-contracts`
+- Requires: `spike-kn-ontology`
 - Dependencies: none.
 - User-visible outcome: Analysts can reconcile objects across systems and shells.
 - Scope boundary: Identity, aliases, acquisitions and dated membership. No live data.
@@ -345,7 +404,8 @@ required even when field trials are delayed.
 - Execution path: Add a Make target for the isolated runner and JUnit. Record build IDs, data hashes
   and process limits. Exercise the worker file protocol.
 - Acceptance gates: Repeat a small job from local pins. Changed data or unsupported models produce a
-  precise failure without invented coordinates. Run on a compatible host.
+  precise failure without invented coordinates. Run on a compatible host. Record when the build
+  started so stop rule S4 can measure its two-week timebox.
 - Documentation target: `docs/impl/current/orbits.md`.
 
 #### propagate-orbits
@@ -702,7 +762,8 @@ required even when field trials are delayed.
   sizes, route versions, tick and simulator-side `mobility_events.parquet`. Exercise an empty fixed
   link.
 - Acceptance gates: Require 3 ms within one tick for 1000 bits at 1000000 bit/s plus 2 ms
-  propagation. Missing or fabricated traces fail. Retain build and induced failure logs.
+  propagation. Missing or fabricated traces fail. Retain build and induced failure logs. Record when
+  the build started so stop rule S4 can measure its two-week timebox.
 - Documentation target: `docs/impl/current/packets.md`.
 
 #### native-f4
@@ -864,11 +925,34 @@ required even when field trials are delayed.
   despite passing the aggregate target. Reject readiness alone as evidence of resumed service.
 - Documentation target: `docs/impl/current/sizing.md`.
 
+#### size-computed-contacts
+
+- Serves: `iot-dimensioning` -- [F6](../design/spec.md#f6---computed-contacts-drive-the-decision)
+- Agent status: RUN NEEDED
+- Requires: `compare-policies`, `audit-orbits`, `audit-profiles`
+- Dependencies: Pinned Orekit and Brahe runners and the frozen F6 manifest.
+- User-visible outcome: A planner sees delivery verdicts computed from orbit contacts, not assumed
+  windows.
+- Scope boundary: F6 two-body contacts, C04 policy and C10 scoring. No operator, RF or perturbation
+  claim.
+- Data and artifact paths: `src/hsn_kit/sizing/`, `tests/sizing/`, `tests/heavy/`,
+  `$DATA_DIR/sizing/<run-id>/`.
+- Execution path: Run F6 sizing from the frozen closed-form windows in ordinary CI. Run Orekit and
+  Brahe contacts in the CIRS frame with zero EOP through `make test-heavy TESTS=tests/heavy/test_f6.py`.
+  Score aggregate, device and combined verdicts and report assumed-window verdicts beside them.
+- Acceptance gates: Require 900, 900 and 1200 with every device at 9, 9 and 12 of 12, so A6 alone and
+  B6 alone fail and the hybrid passes both targets. The removal control gives 1100 with every device
+  at 11 of 12 and all 100 misses `no_service`. The assumed hybrid gives 915 with devices 1-15 at 10
+  of 12 and devices 16-100 at 9 of 12. Engine windows match
+  within 0.5 s and give identical verdicts. An in-tolerance flip at any verdict level is
+  `indeterminate` with reason `model_sensitivity`. An unsupported engine leaves acceptance open.
+- Documentation target: `docs/impl/current/sizing.md`.
+
 #### audit-sizing
 
 - Serves: `iot-dimensioning` -- [Satellite IoT sizing](../design/spec.md#c10---satellite-iot-infrastructure-sizing)
 - Agent status: CLEAR
-- Requires: `compare-policies`, `audit-packets`
+- Requires: `size-computed-contacts`, `audit-packets`
 - Group audit: Use a fresh reviewer with a different model or reasoning effort for both
   [independent audits](../guide/delivery.md#independent-group-audits) of satellite iot sizing.
 - Dependencies: Fresh reviewer with a different model or reasoning effort and the complete group evidence.
@@ -887,6 +971,179 @@ required even when field trials are delayed.
   remains unverified.
 - Documentation target: Record both verdicts, index the verified page under
   [Areas](current.md#areas) and update `docs/impl/current/sizing.md`.
+
+### Decision evaluations -- `decision-evaluations`
+
+#### evaluation-contracts
+
+- Serves: `decision-evaluations` -- [Decision evaluations](../design/spec.md#c10---satellite-iot-infrastructure-sizing)
+- Agent status: CLEAR
+- Requires: `audit-sizing`, `audit-runs`
+- Dependencies: none.
+- User-visible outcome: Every sweep, run difference and cost report has one versioned contract.
+- Scope boundary: Schemas and validation only. Defer storage, execution and transports.
+- Data and artifact paths: `contracts/evaluations/`, `src/hsn_kit/contracts/`, `tests/contracts/`.
+- Execution path: Define the sweep request and record, the derived-evaluation manifest, run-difference
+  and cost reports, the cost profile and the closed lists for causes, point statuses, report states
+  and withheld reasons once. Derive Python validation from them.
+- Acceptance gates: Reject unknown majors, values outside each closed list, a cost profile without
+  unit or period and a sweep without range or step. Prior-version fixtures stay readable.
+- Documentation target: `docs/impl/current/evaluations.md`.
+
+#### store-evaluations
+
+- Serves: `decision-evaluations` -- [Decision evaluations](../design/spec.md#c10---satellite-iot-infrastructure-sizing)
+- Agent status: RUN NEEDED
+- Requires: `evaluation-contracts`
+- Dependencies: Disposable PostgreSQL through Make.
+- User-visible outcome: A derived report keeps one identity, survives crashes and respects every
+  input's permissions.
+- Scope boundary: Derived-evaluation records, lifecycle and retention. Defer sweep, difference and
+  cost logic.
+- Data and artifact paths: `src/hsn_kit/db/`, `migrations/`, `src/hsn_kit/evaluations/`,
+  `tests/integration/`, `$DATA_DIR/<method>/<id>/`.
+- Execution path: Add Alembic revisions for derived evaluations and their source references. Run them
+  as jobs under the run lifecycle with digest identity, preflight of replay count and storage, and
+  the states awaited, published, failed and deleted.
+- Acceptance gates: Run `make test-integration`. The same digest returns the stored result. Revoking
+  any input, including a cost profile, makes the report unavailable on reads, cached reads and
+  exports. A referenced run keeps its record and non-protected files until every referencing report
+  is deleted. Expiring a referenced run's licence removes its protected material and makes each
+  dependent report unavailable. Failed and deleted reports are never requeued. An over-budget
+  request is rejected before allocation. Register these transaction cases in task policy.
+- Documentation target: `docs/impl/current/evaluations.md`.
+
+#### run-sweeps
+
+- Serves: `decision-evaluations` -- [Decision evaluations](../design/spec.md#c10---satellite-iot-infrastructure-sizing)
+- Agent status: RUN NEEDED
+- Requires: `store-evaluations`
+- Dependencies: Disposable store and a deterministic virtual clock.
+- User-visible outcome: A sweep reports only after every tested value has finished, even across
+  crashes and cancellation.
+- Scope boundary: Sweep records, child runs, aggregation and recovery. Defer bracket reporting.
+- Data and artifact paths: `src/hsn_kit/evaluations/`, `tests/evaluations/`, `tests/integration/`.
+- Execution path: Validate tested values, resolve one child revision per value, preflight the sum and
+  enqueue aggregation idempotently on each child commit and by a startup scan. Build a small
+  reference model of sweep state and drive virtual-time interleavings against it.
+- Acceptance gates: Reject an empty list, duplicates and wrong types before scheduling and order
+  numeric values. Reject an over-budget sweep before any child is allocated. Cover lease loss with a
+  late writer, cancel racing a child retry, a crash after the last child commit and an all-cancelled
+  sweep. Each yields at most one report whose digest covers child revisions, outcomes and
+  cancellation. A failed child is `not_run`, cancelling cancels queued children and a cancelled
+  sweep's report records the cancellation. A repeated key returns the same sweep and a changed
+  request returns 409. Register these transaction cases in task policy.
+- Documentation target: `docs/impl/current/evaluations.md`.
+
+#### search-tipping
+
+- Serves: `decision-evaluations` -- [Decision evaluations](../design/spec.md#c10---satellite-iot-infrastructure-sizing)
+- Agent status: CLEAR
+- Requires: `run-sweeps`
+- Dependencies: none.
+- User-visible outcome: A planner sees every value where an aggregate, combined or device verdict
+  changes.
+- Scope boundary: Bracket reports over sweep results. No interpolation and no monotonic assumption.
+- Data and artifact paths: `src/hsn_kit/evaluations/`, `tests/evaluations/`, `tests/fixtures/f5/`.
+- Execution path: Compare adjacent tested values at every verdict level. Report first failing
+  devices and the binding resource. Mark failed values `not_run` and clean ranges `no_transition`.
+- Acceptance gates: F5 from 0 to 30 s gives combined 20|21, aggregate 23|24 and device changes at each
+  step to 30 s for devices 100 down to 91, with link time after switch readiness as the binding
+  resource. F2 gives 60|61 with device 61 and the 60-message contact capacity as the binding
+  resource. A stub pass, fail, pass, fail sequence gives three changes, and a failed third value
+  gives `not_run` that splits the brackets. An indeterminate point splits a bracket. A clean range
+  reports `no_transition` with its range and step. Reject 20.5 s or any interpolated value and a
+  single reported boundary.
+- Documentation target: `docs/impl/current/evaluations.md`.
+
+#### diff-runs
+
+- Serves: `decision-evaluations` -- [Decision evaluations](../design/spec.md#c10---satellite-iot-infrastructure-sizing)
+- Agent status: CLEAR
+- Requires: `store-evaluations`
+- Dependencies: none.
+- User-visible outcome: An analyst can read why each observation changed between two runs.
+- Scope boundary: Run difference and ordered cause rules. Refuse runs with different keys.
+- Data and artifact paths: `src/hsn_kit/evaluations/`, `tests/evaluations/`, `tests/fixtures/f5/`.
+- Execution path: Join ledgers on observation keys in DuckDB. Apply the cause rules in order with one
+  counterfactual replay per switch event reused for every overlapping miss.
+- Acceptance gates: F5 5 s against 30 s lists one changed policy hash, changed counts per stage and
+  40 `switch_delay` misses for devices 91-100 with contributing `queued_behind`. A alone against 5 s
+  lists 300 `no_service` misses. In the 121-device control devices 91-120 keep `switch_delay` and
+  device 121 gets `queued_behind` with contributing `switch_delay`. A 0.5 s partial contact gives
+  `no_service`. Every miss has exactly one primary cause from the closed list. One replay per switch
+  event serves every overlapping miss. Different keys are refused.
+- Documentation target: `docs/impl/current/evaluations.md`.
+
+#### compare-costs
+
+- Serves: `decision-evaluations` -- [Decision evaluations](../design/spec.md#c10---satellite-iot-infrastructure-sizing)
+- Agent status: CLEAR
+- Requires: `store-evaluations`
+- Dependencies: none.
+- User-visible outcome: A planner sees the cost per additional timely observation only when it is
+  meaningful.
+- Scope boundary: Figures and gain bounds. No recommendation.
+- Data and artifact paths: `src/hsn_kit/evaluations/`, `tests/evaluations/`, `tests/fixtures/f5/`.
+- Execution path: Check ledger equality, then compute gain bounds from definite and possible timely
+  counts and apply the withheld reasons in order.
+- Acceptance gates: Require 2.00, 2.31, `no_gain` for B alone and bounds 280 to 300 at 2.14 to 2.00.
+  Require `missing_cost`, explicit zero as zero, `ledger_mismatch` for 60 against 100 devices and for
+  a changed deadline, and `period_mismatch`.
+- Documentation target: `docs/impl/current/evaluations.md`.
+
+#### expose-evaluations
+
+- Serves: `decision-evaluations` -- [Decision evaluations](../design/spec.md#c10---satellite-iot-infrastructure-sizing)
+- Agent status: RUN NEEDED
+- Requires: `search-tipping`, `diff-runs`, `compare-costs`
+- Dependencies: Local API and disposable database.
+- User-visible outcome: CLI and API submit, read, cancel and delete sweeps and evaluations with the
+  same rules as runs.
+- Scope boundary: Routes, CLI subcommands and OpenAPI. No browser work.
+- Data and artifact paths: `src/hsn_kit/cli.py`, `src/hsn_kit/api/`, `tests/integration/`.
+- Execution path: Add `POST`/`GET /v1/sweeps`, `POST /v1/sweeps/{id}/cancel`, `POST`/`GET
+  /v1/evaluations`, `DELETE /v1/evaluations/{id}`, `hsn-kit sweep`, `hsn-kit sweep cancel`,
+  `hsn-kit compare` and `hsn-kit compare delete`. Generate OpenAPI.
+- Acceptance gates: Run `make test-integration`. CLI and API return the same 202, 409 and 422 results
+  and field errors. A repeated idempotency key returns the same sweep or evaluation. Repeated cancel
+  and delete are no-ops. A caller without authority is refused. Race cancel against publication.
+  Register these transaction cases in task policy.
+- Documentation target: `docs/impl/current/evaluations.md`.
+
+#### audit-evaluations-spec
+
+- Serves: `decision-evaluations` -- [Decision evaluations](../design/spec.md#c10---satellite-iot-infrastructure-sizing)
+- Agent status: CLEAR
+- Requires: `expose-evaluations`
+- Dependencies: Fresh reviewer with a different model or reasoning effort and the complete group evidence.
+- User-visible outcome: Reviewers can reproduce the positive and negative examples.
+- Scope boundary: Spec coverage across both lanes. Defer the code quality verdict.
+- Data and artifact paths: Group diff, fixtures, tests, records and `docs/impl/current/evaluations.md`.
+- Execution path: Trace each requirement to a check and an observed result. Crash a worker after the
+  last child, revoke a cost profile and delete a report that references a run.
+- Acceptance gates: Document a reproduction per claim. Missing or skipped evidence blocks
+  acceptance. Recheck fixes.
+- Documentation target: `docs/impl/current/evaluations.md`.
+
+#### audit-evaluations
+
+- Serves: `decision-evaluations` -- [Decision evaluations](../design/spec.md#c10---satellite-iot-infrastructure-sizing)
+- Agent status: CLEAR
+- Requires: `audit-evaluations-spec`
+- Group audit: Use a fresh reviewer with a different model or reasoning effort for both
+  [independent audits](../guide/delivery.md#independent-group-audits) of decision evaluations.
+- Dependencies: Fresh reviewer with a different model or reasoning effort and the complete group evidence.
+- User-visible outcome: Contributors can verify the limits of decision evaluations.
+- Scope boundary: Review both lanes and the complete capability. Exclude new features.
+- Data and artifact paths: Group diff, fixtures, tests, records and `docs/impl/current/evaluations.md`.
+- Execution path: Verify the spec verdict and fixes. Crash a worker after the last child, revoke a cost
+  profile and delete a referencing report. Inspect code paths, recovery, shared rules and tests for
+  misleading passes.
+- Acceptance gates: Run `make ci-release` on the audited content. Require separate passing spec and
+  quality verdicts, reproductions and verified fixes.
+- Documentation target: Record both verdicts, index the verified page under
+  [Areas](current.md#areas) and update `docs/impl/current/evaluations.md`.
 
 ### Interactive input and refresh -- `scenario-inputs`
 
@@ -1043,11 +1300,26 @@ required even when field trials are delayed.
   without leakage.
 - Documentation target: `docs/impl/current/workspace.md`.
 
+#### show-evaluations
+
+- Serves: `comparison-workspace` -- [Visualisation and export](../design/spec.md#c06---visualisation-and-export)
+- Agent status: RUN NEEDED
+- Requires: `inspect-results`, `audit-evaluations`
+- Dependencies: Local browser and stored evaluation fixtures.
+- User-visible outcome: An analyst can read run differences and sweep brackets beside the evidence.
+- Scope boundary: Run-difference and sweep panels in the evidence view. No cost panel.
+- Data and artifact paths: `web/src/`, `web/tests/`.
+- Execution path: Read stored reports through the generated client under the shared selection. Show
+  changed hashes, counts, causes, brackets, `not_run` points and `no_transition` results.
+- Acceptance gates: Run offline Playwright. Discard stale responses on a run change, show an
+  unavailable report after revocation and never derive a verdict, count or cause in the browser.
+- Documentation target: `docs/impl/current/workspace.md`.
+
 #### audit-workspace
 
 - Serves: `comparison-workspace` -- [Visualisation and export](../design/spec.md#c06---visualisation-and-export)
 - Agent status: CLEAR
-- Requires: `link-map-globe`, `export-results`
+- Requires: `link-map-globe`, `export-results`, `show-evaluations`
 - Group audit: Use a fresh reviewer with a different model or reasoning effort for both
   [independent audits](../guide/delivery.md#independent-group-audits) of visualisation and export.
 - Dependencies: Fresh reviewer with a different model or reasoning effort and the complete group evidence.
@@ -1291,26 +1563,47 @@ required even when field trials are delayed.
 - Data and artifact paths: `src/hsn_kit/results/`, `tests/heavy/`, `$DATA_DIR/performance/<run-id>/`.
 - Execution path: Reject excess demand before allocation. Filter conservatively and stream by time
   and object. Register and run `make test-heavy TESTS=tests/heavy/test_comparison.py`. Record peak
-  memory, bytes and both elapsed times.
+  memory, bytes and both elapsed times. Measure one high-miss run difference with its cause replays
+  and storage.
 - Acceptance gates: Compare first ten objects at first two sites with unfiltered events. Fail on
   lost events, materialised site tensor, exceeded limits or missing measurements. Preserve
   unsuccessful traces.
+- Documentation target: `docs/impl/current/release.md`.
+
+#### run-reference
+
+- Serves: `release-verification` -- [Reference run](../design/spec.md#reference-run)
+- Agent status: RUN NEEDED
+- Requires: `audit-workspace`
+- Dependencies: Frozen fixture manifests and pinned runners on the declared host.
+- User-visible outcome: A second planner sees every reference fixture pass or fail from one offline
+  command.
+- Scope boundary: `hsn-kit reference` over F1-F6. No new evaluator logic.
+- Data and artifact paths: `src/hsn_kit/reference/`, `src/hsn_kit/cli.py`, `tests/reference/`,
+  `tests/heavy/`.
+- Execution path: Run each requested manifest through its owning evaluator and print expected,
+  observed, verdict and evidence path. Run engine-free fixtures in ordinary CI and engine fixtures
+  through `make test-heavy TESTS=tests/heavy/test_reference.py`.
+- Acceptance gates: The overall result is the worst fixture status and the exit code is zero only for
+  `pass`. An absent engine reports `not_run`, never `pass`.
 - Documentation target: `docs/impl/current/release.md`.
 
 #### verify-release
 
 - Serves: `release-verification` -- [First release acceptance](../design/spec.md#first-release-acceptance)
 - Agent status: RUN NEEDED
-- Requires: `audit-adapters`, `measure-comparison`, `replay-decision`, `acquire-group`
+- Requires: `audit-adapters`, `measure-comparison`, `run-reference`, `run-decision-gate`, `acquire-group`
 - Dependencies: Isolated compatible host and permitted local inputs.
 - User-visible outcome: Maintainers can reproduce the release on a clean host.
 - Scope boundary: End-to-end acceptance, portability, recovery and cleanup. Exclude distribution.
 - Data and artifact paths: `tests/integration/`, `make/`, `$DATA_DIR/release/<run-id>/`.
 - Execution path: Test clean install, upgrade and restoration. Run the five-step walkthrough via
-  CLI, API and offline browser. Bind all ten acceptance rows to manifests, pins, audits and
+  CLI, API and offline browser. Bind every acceptance row to manifests, pins, audits and
   controls. Remove temporary paths and register heavy and disposable adapter checks.
 - Acceptance gates: Run `make ci-full` and `make quality`. Require all three engines, both F4 modes,
-  loaded check, four passing reports, second adapter and P1/P3 permissions. Exercise invalid import,
+  loaded check, F6, the tipping-point, run-difference and cost controls on F2 and F5, the reference
+  command, the recorded decision gate, four
+  passing reports, second adapter and P1/P3 permissions. Exercise invalid import,
   cancellation, stale lease and restricted export. Compare canonical results excluding execution IDs
   and wall times. Fail on skips or changed prior outputs.
 - Documentation target: `docs/impl/current/release.md`.
@@ -1461,11 +1754,27 @@ required even when field trials are delayed.
   without a prediction can still report its measured result.
 - Documentation target: Report and replay commands in `docs/impl/current/qualification.md`.
 
+#### export-measurement-draft
+
+- Serves: `engineering-qualification` -- [When measurements arrive](../design/spec.md#when-measurements-arrive)
+- Agent status: CLEAR
+- Requires: `define-qualification`, `audit-evaluations`
+- Dependencies: none.
+- User-visible outcome: A test lead receives a frozen model prediction as a draft test plan.
+- Scope boundary: Draft export from a C10 tipping-point result. The draft has no authority.
+- Data and artifact paths: `src/hsn_kit/qualification/`, `tests/qualification/`.
+- Execution path: Export the prediction, model and build revisions, bracket, observable, units and
+  required uncertainty, linked to the source report digest.
+- Acceptance gates: The F5 bracket gives a draft for loss-to-resumed service in each switch direction
+  with offered load and an expanded uncertainty (k = 2) below 0.5 s. A draft cannot be used as an
+  approved plan, and an edit after observations creates a new evaluation.
+- Documentation target: `docs/impl/current/qualification.md`.
+
 #### verify-qualification
 
 - Serves: `engineering-qualification` -- [C16 evaluation](../design/spec.md#evaluation-and-limits)
 - Agent status: RUN NEEDED
-- Requires: `qualify-switching`, `qualify-motion`, `qualify-module`, `report-qualification`
+- Requires: `qualify-switching`, `qualify-motion`, `qualify-module`, `report-qualification`, `export-measurement-draft`
 - Dependencies: Isolated offline service and synthetic fixtures.
 - User-visible outcome: A second engineer can reproduce all four reports after changing partners.
 - Scope boundary: Cross-profile verification only. Keep actual lot release outside the software.
@@ -1516,37 +1825,24 @@ required even when field trials are delayed.
 
 ## Human-Assisted Tasks
 
-### Project identity -- `project-identity`
+### Scenario contracts -- `scenario-contracts`
 
-#### personalize-template-project
+#### decide-contract-source
 
-Adapt this checkout to the approved product and generate a reviewable first implementation plan.
-
-- Serves: `project-identity` -- [Project identity](../design/spec.md#project-identity)
+- Serves: `scenario-contracts` -- [Candidate libraries](../design/spec.md#candidate-libraries)
 - Agent status: HUMAN-GATED
-- Dependencies: Owner-approved spec, repository identity, workflow preferences and an independent
-  reviewer. The agent proposes layout and steering changes and prepares the plan for sign-off.
-- Group audit: Use a fresh reviewer with a different model or reasoning effort for the two
-  [closing checks](../guide/delivery.md#independent-group-audits) on the whole setup.
-- User-visible outcome: The installed package and commands use the project's identity. A fresh
-  contributor can follow the approved plan from the first ready task through release audits.
-- Scope boundary: Customize packaging, layout, rules and workflows. Generate product tasks only.
-  Preserve the approved requirements and quality gates. Do not implement the product.
-- Data and artifact paths: `src/`, `tests/`, `pyproject.toml`, `uv.lock`, `Makefile`, `make/`,
-  `scripts/`, `.github/`, `README.md`, `AGENTS.md`, tool adapters and `docs/`.
-- Execution path: Follow [customization](../guide/project-start.md#customize-the-project) and
-  [plan generation](../guide/project-start.md#generate-the-plan). Verify names, move imports,
-  align commands and tests, update guidance and add registry rows with their full task groups.
-  Keep product work waiting on this task until acceptance.
-- Acceptance gates: Check the installed import, both commands, build and active links. Independently
-  trace spec to plan and inspect the actual customization diff and tests. Resolve findings and get
-  owner approval of identity, steering, layout and task order. Follow the
-  [completion transition](../guide/planning-workflow.md#completion-transition). Confirm the first
-  ready product work with `make plan-status`, pass `make ci` and `make quality`. Keep this task
-  open if a gate fails.
-- Documentation target: Index `current/product-core.md` under [Areas](current.md#areas) and link it
-  from the identity registry row. Update the [spec](../design/spec.md), this plan and contributor
-  guidance to match the new project.
+- Requires: `spike-ss-common`
+- Dependencies: Owner decides. Agent presents the spike recommendation and the AGENTS.md change it
+  would need.
+- User-visible outcome: Contributors know which source defines contracts before the first contract
+  task.
+- Scope boundary: Contract-source decision only. No contract code.
+- Data and artifact paths: Task record and, on adoption, AGENTS.md.
+- Execution path: Agent summarises the spike evidence and drafts the AGENTS.md wording. Owner chooses
+  hand-written JSON Schema with Pydantic or `ss-common` generation.
+- Acceptance gates: Record the owner's choice and scope. Adoption updates the `contracts/` rule in
+  AGENTS.md in the same change. Silence or a proposal keeps `define-draft` waiting.
+- Documentation target: Record the decision and update `docs/impl/current/contracts.md`.
 
 ### Reference profiles -- `reference-profiles`
 
@@ -1554,7 +1850,6 @@ Adapt this checkout to the approved product and generate a reviewable first impl
 
 - Serves: `reference-profiles` -- [Reference profiles](../design/spec.md#reference-experiments)
 - Agent status: BLOCKED BY HUMAN
-- Requires: `personalize-template-project`
 - Dependencies: Engineering reviewer supplies the profile decisions. Agent checks completeness.
 - User-visible outcome: Reviewers agree inputs, expected results and host limits before scoring.
 - Scope boundary: F1-F3, F5, fixed link and P1-P4 software controls. Defer orbital, F4 and
@@ -1567,6 +1862,22 @@ Adapt this checkout to the approved product and generate a reviewable first impl
   limits or factory records.
 - Acceptance gates: Reject empty controls, missing numeric limits and implicit field claims. Require
   each approved manifest before scoring or changing its case.
+- Documentation target: Record the decision and update `docs/impl/current/profiles.md`.
+
+#### freeze-f6
+
+- Serves: `reference-profiles` -- [F6](../design/spec.md#f6---computed-contacts-drive-the-decision)
+- Agent status: BLOCKED BY HUMAN
+- Requires: `derive-f6`
+- Dependencies: Engineering reviewer signs the F6 manifest. Agent supplies the derived values.
+- User-visible outcome: F6 expectations exist before any engine or queue result is inspected.
+- Scope boundary: F6 geometry, windows, margins, policy, counts and verdicts. Defer engine pins.
+- Data and artifact paths: `tests/fixtures/profiles/f6/` and the task record.
+- Execution path: Agent presents the closed-form windows, margins, served bursts and the spec counts.
+  Reviewer checks the frame, constants, start state and three-decimal assumed windows and freezes
+  the manifest digest.
+- Acceptance gates: Require 900, 900, 1200, the removal control at 1100 and the assumed hybrid at 915
+  in the signed manifest. Reject a margin under 30 s or rounded assumed windows.
 - Documentation target: Record the decision and update `docs/impl/current/profiles.md`.
 
 ### Primary orbital calculations -- `orbital-geometry`
@@ -1626,6 +1937,41 @@ Adapt this checkout to the approved product and generate a reviewable first impl
 
 ### First release acceptance -- `release-verification`
 
+#### declare-decision-case
+
+- Serves: `release-verification` -- [Product decision gate](../design/spec.md#product-decision-gate)
+- Agent status: HUMAN-GATED
+- Dependencies: Owner supplies a redacted decision case and an optional cost profile. Programme lead
+  declares the realistic range and maximum step for each swept parameter. Agent prepares a template.
+- User-visible outcome: The decision gate has a case, a cost profile or its absence and a frozen
+  search coverage.
+- Scope boundary: Inputs and declarations only. No measurement.
+- Data and artifact paths: Private case under `$DATA_DIR/decision/<run-id>/` and redacted record.
+- Execution path: Agent supplies the template with F6 as the fallback case. Owner and programme lead
+  return the case, cost profile, ranges and steps, or record their absence.
+- Acceptance gates: Record who decided and what scope. Without a case, record that S3 applies at
+  release verification. Without a range, record that S2 stays open.
+- Documentation target: Record the decision and update `docs/impl/current/release.md`.
+
+#### measure-baseline
+
+- Serves: `release-verification` -- [Product decision gate](../design/spec.md#product-decision-gate)
+- Agent status: BLOCKED BY HUMAN
+- Requires: `declare-decision-case`, `audit-profiles`
+- Dependencies: An analyst who has not used HSN Kit, or an engineering reviewer who has not when none
+  is supplied, times the manual workflow. A different engineering reviewer freezes the reference
+  evaluation. Agent prepares sealed inputs.
+- User-visible outcome: The owner has a manual baseline and a frozen reference evaluation for the
+  same case.
+- Scope boundary: Manual baseline and reference evaluation only. No HSN Kit use by the analyst.
+- Data and artifact paths: `$DATA_DIR/decision/<run-id>/` and the task record.
+- Execution path: The reviewer freezes expected verdicts, failing devices and expired observations.
+  The analyst answers the case with catalogue pages, a separate orbit tool and a spreadsheet and
+  records elapsed working time, verdicts and misses.
+- Acceptance gates: Reject an analyst who saw the expected values or produced the reference
+  evaluation. Missing timing or reference keeps the gate open.
+- Documentation target: Record the decision and update `docs/impl/current/release.md`.
+
 #### budget-host
 
 - Serves: `release-verification` -- [First release acceptance](../design/spec.md#first-release-acceptance)
@@ -1636,10 +1982,11 @@ Adapt this checkout to the approved product and generate a reviewable first impl
 - Scope boundary: Fix performance limits before measuring. No regional promises.
 - Data and artifact paths: `tests/fixtures/performance/` and task record.
 - Execution path: Agent drafts a 24 h case with 100 objects, 10 sites, 10 s output and independent
-  event search. Lead records host, pins, memory, disk, submission-to-publication and
-  opening-to-first-frame budgets.
-- Acceptance gates: Require numeric limits, hardware identity and brute-force subset before scoring.
-  Missing limits keep the gate open.
+  event search, and a high-miss run difference. Lead records host, pins, memory, disk,
+  submission-to-publication and opening-to-first-frame budgets, and replay-count, storage and time
+  limits for the high-miss run difference.
+- Acceptance gates: Require numeric limits for both cases, hardware identity and brute-force subset
+  before scoring. Missing limits keep the gate open.
 - Documentation target: Record the decision and update `docs/impl/current/release.md`.
 
 #### authorise-sources
@@ -1690,6 +2037,28 @@ Adapt this checkout to the approved product and generate a reviewable first impl
   economic or field claims.
 - Documentation target: Record the decision and update `docs/impl/current/release.md`.
 
+#### run-decision-gate
+
+- Serves: `release-verification` -- [Product decision gate](../design/spec.md#product-decision-gate)
+- Agent status: BLOCKED BY HUMAN
+- Requires: `measure-baseline`, `run-reference`, `replay-decision`
+- Dependencies: A planner who did not build HSN Kit runs the case, a second planner reproduces it and
+  the owner records decision impact. Agent reconciles results to the reference evaluation.
+- User-visible outcome: The owner sees whether the product meets its value threshold and which stop
+  rules apply.
+- Scope boundary: Success threshold and stop rules S1-S4. A failed gate never withholds verified
+  claims.
+- Data and artifact paths: `$DATA_DIR/decision/<run-id>/` and the task record.
+- Execution path: Time the shared deliverables against the baseline. Check the tipping bracket or
+  `no_transition`, the C10 measurement priority and offline reproduction. For S2 sweep each owner case
+  over the frozen range and step and compare computed with assumed windows. Read the S4 timebox start
+  from the `pin-orekit` and `pin-hypatia` records. Evaluate S1-S4.
+- Acceptance gates: Record completion within one working day, time against 50% of the baseline, missed
+  devices and observations against the reference, the tipping bracket or `no_transition`, the C10
+  measurement priority, reproduction and owner decision impact. Record each stop rule as triggered,
+  open or clear with evidence. S2 stays open while a `not_run` or indeterminate interval remains.
+- Documentation target: Record the decision and update `docs/impl/current/release.md`.
+
 #### clear-materials
 
 - Serves: `release-verification` -- [First release acceptance](../design/spec.md#first-release-acceptance)
@@ -1721,7 +2090,7 @@ Adapt this checkout to the approved product and generate a reviewable first impl
 - Execution path: Run `make ci-release` and `make quality`. Independently verify spec fixes, inspect
   code quality, migrations, packaging and recovery. Agent presents both verdicts, exclusions and
   skips. Owner checks independence and reproduces material claims.
-- Acceptance gates: Require separate passing spec and quality verdicts, all ten gates and explicit
+- Acceptance gates: Require separate passing spec and quality verdicts, every acceptance gate and explicit
   owner approval for this revision separate from PR approval. Recheck fixes and renew the decision
   on change.
 - Documentation target: Record both verdicts, index the verified page under

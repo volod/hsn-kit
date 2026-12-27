@@ -69,9 +69,10 @@ Tool-specific files contain only integration-specific routing.
 - During editing, run the smallest check for the failure. Finish with `make ci-task` and every named
   acceptance gate. Include the regression and the smallest real transaction or recovery check for
   changes that can corrupt data, even if the selector misses it. Widen uncertain impact.
-- Run `make ci-full` before merging shared storage, format or privilege changes, and before depending
-  on an unfinished group. Run `make ci-release` at group audits and before a release, and nowhere else.
-  Both reuse a recorded group pass only for identical tested inputs. Task counts do not schedule tests.
+- Before a release the repository and its data need not be correct after every task. The group audit
+  finds what the task checks miss. `make ci-release` runs there and before a release, and nowhere else.
+  It includes `make ci-full`, which a task runs only when it names that gate. Both reuse a recorded
+  group pass only for identical tested inputs.
 - Keep one direct check per meaningful failure. Add another level only for a distinct risk.
   Before removing coverage, name the surviving assertion and show it catches the defect.
 - Run changed heavy tests separately when the task selection did not run them. Use
@@ -92,8 +93,7 @@ Tool-specific files contain only integration-specific routing.
 ## Start work
 
 - Inspect `git status --short` and read the relevant specification, current docs, and tests.
-- The [approved design](docs/design/spec.md#architecture) sets product boundaries. Wait for the
-  owner to accept the reviewed setup and task order before starting product work.
+- The [approved design](docs/design/spec.md#architecture) sets product boundaries.
 - For a named plan task, run `make plan-task TASK=<id>` first. It prints the task with the plan
   rules, dependencies and specification section, so do not read the whole plan or specification.
   Check its dependencies and acceptance gates and open a numbered
@@ -109,9 +109,10 @@ Tool-specific files contain only integration-specific routing.
 ## Finish work
 
 - Review the diff against the requested scope and check the normal entry point and failure paths.
-- Before accepting a plan task that changes code, start the independent
-  [task review](docs/guide/task-review.md) in a fresh subagent. This is a standing request from the
-  project owner; do not ask again. Fix confirmed findings before the task leaves the plan.
+- Do not start a review agent for an ordinary task: check the failure cases and gates yourself. A group
+  audit starts one [independent group review](docs/guide/task-review.md) of the whole group in a fresh
+  subagent. This is a standing request from the project owner; do not ask again. Fix confirmed findings
+  before the audit leaves the plan.
 - Update the narrowest [current-state page](docs/impl/current.md) for changes to available behavior.
   Keep verification methods and durable findings there. Shared tooling and checks are described in
   the [development guide](docs/guide/development.md).

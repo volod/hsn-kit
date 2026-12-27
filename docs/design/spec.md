@@ -2,10 +2,15 @@
 
 **Hybrid Space Network Kit** for Satellite IoT infrastructure, simulation and experimental evidence
 
-**Approved baseline, revision 10.** The owner approved the first-release boundary, architecture,
-C01-C15, F1-F5, acceptance criteria and exclusions. See the
+**Approved baseline, revision 11.** The owner approved the first-release boundary, architecture,
+C01-C15, F1-F5 (F6 added in revision 11), acceptance criteria and exclusions. See the
 [approval record](../impl/records/0001-project-identity-create-or-audit-spec.md#acceptance-evidence).
-The [internal engineering extension](#c16---engineering-qualification-and-production-readiness) is a
+Revision 11 (2026-12-27) records the owner's
+[decisions on disputed requirements and added outcomes](#owner-decisions-on-disputed-requirements-and-added-outcomes).
+It adds F6, three C10 decision tools, an offline reference run, a product decision gate and a C16
+measurement handoff. Four disputed requirements were kept.
+The
+[internal engineering extension](#c16---engineering-qualification-and-production-readiness) is a
 draft for review. It covers qualification and pilot production across changing partners. No product
 capability has shipped.
 
@@ -44,10 +49,12 @@ test methodology.
 3. Compare one sensor stream on A, B and a switching terminal under F5 assumed service. Change the
    F2 rate and inspect every tested population. Compare predicted and observed queue waits in the
    loaded native F4 run. Inspect how a changed Orekit trajectory affects a Hypatia link and packet
-   in the adapter run. Label the model behind each result.
+   in the adapter run. Label the model behind each result. Replace the assumed windows with contacts
+   computed from the frozen orbits in F6 and see whether a verdict changes. In F5, find the switch
+   delay at which a device verdict changes.
 4. Select one late or missing expected product. Follow its observation ID through buffering, transmission,
    relay, processing and consumer receipt. Identify the limiting stage or see precisely which
-   evidence is missing.
+   evidence is missing. Compare two runs and read the cause of each changed outcome.
 5. Export a permitted result bundle, refresh the source catalogue and replay the original run with
    the network disconnected. The original result and its assumptions must remain identifiable.
 
@@ -96,7 +103,7 @@ simulation.
 | Release boundary | Included behaviour | Acceptance evidence |
 | --- | --- | --- |
 | First integrated example | A small, common synthetic LEO case runs in Orekit 14 and Brahe. A compatible native Hypatia case carries a tagged message. A consumer receipt or failure is traceable. | Actual engine manifests, state and event residuals, packet trace, route, message and product records. |
-| First usable release | C01-C06, C08-C10 and C15. Include one scheduled provider of general perturbations (GP) data, manual edits, file import, a synthetic shell, point comparisons, hardware assumptions, infrastructure sizing and export. | Repeatable examples below, a bounded multi-site run, a full selected group import and an offline replay. |
+| First usable release | C01-C06, C08-C10 and C15. Include one scheduled provider of general perturbations (GP) data, manual edits, file import, a synthetic shell, point comparisons, hardware assumptions, infrastructure sizing, tipping-point search, run difference, conditional cost comparison, an offline reference run and export. | Repeatable examples below, F6 computed contacts, a bounded multi-site run, a full selected group import, an offline replay and the product decision gate record. |
 | Programme support in that release | C11-C14 each have a versioned input, an executable simulated or replay example, a negative example and a claim report. | Four separately scored reports. A physical claim stays unverified until its own evidence exists. |
 | First-release mobility | Run Hypatia with native mobility and with a validated Orekit trajectory adapter on the bounded F4 topology. | Separate traces and a controlled trajectory change that alters an observed link event and packet outcome. |
 | Subsequent modelling | C07 regional estimates, additional providers, richer RF and storage models, and calibrated field profiles. | Each extension needs a named fixture and limitations before it is advertised. |
@@ -109,8 +116,9 @@ gateway or cross-operator inter-satellite link (ISL) is inferred.
 
 For the first decision, quantify additional timely observations and their distribution by device and
 site. Withhold an economic recommendation without incremental equipment and operating costs, a
-comparison period and an owner valuation. A second planner must reproduce the four F5 counts offline
-and locate all 40 misses without manually joining files.
+comparison period and an owner valuation. When a cost profile is supplied, report the cost per
+additional timely observation without a recommendation. A second planner must reproduce the four F5
+counts offline and locate all 40 misses without manually joining files.
 
 Limit P1-P4 software acceptance to the named examples and counterexamples, including P4
 environmental lookup and receipt registration. Defer other monitoring profiles, live integrations
@@ -128,7 +136,7 @@ qualification pilot follows the scientific work.
 | --- | --- | --- |
 | Do the calculations agree with independent expectations? | Freeze reference vectors, analytical examples, units, tolerances and expected failures before inspecting outputs. Check the orbital cases against published vectors and compare matched events across the two orbit engines. | Agreement between implementations cannot establish field accuracy. |
 | Does a change propagate through the simulated system? | Run all three pinned engines. Reconstruct F4 from actual traces for the intact and cut native paths, loaded link, intact trajectory replay and shifted contact. Require the predicted failure in each negative control. | The loaded run checks one queue. It does not validate the full population sweep. |
-| Which assumption changes the decision? | Check the F1 switching times, F2 workload, independent F3 receipt log and F5 policy outcomes against their frozen expectations. Identify the limiting device and the tested switch delays that change its verdict. Preserve inputs and residuals for independent replay. | The service model needs comparison with authorised observations and the programme must set its own thresholds before field use. |
+| Which assumption changes the decision? | Check the F1 switching times, F2 workload, independent F3 receipt log and F5 policy outcomes against their frozen expectations. Identify the limiting device and the tested switch delays that change its verdict with the C10 tipping-point search. Compare F6 computed contacts with assumed windows. Preserve inputs and residuals for independent replay. | The service model needs comparison with authorised observations and the programme must set its own thresholds before field use. |
 
 The sizing audit checks this evidence with programme measurement files absent. Stop the affected
 scientific claim on an unexplained discrepancy beyond tolerance, a missing required trace or a
@@ -194,6 +202,43 @@ least 99% timely delivery overall and at least 90% for each device. Each device 
 least 11 of its 12 observations by deadline. Other workloads may configure a different device
 minimum. Freeze both targets before comparing alternatives.
 
+#### Owner decisions on disputed requirements and added outcomes
+
+Each promise was checked against the planner's delivery question. The owner kept four disputed
+requirements and added seven outcomes.
+
+| ID | Requirement and source | Impact on the delivery decision | Options | Recommended | Owner decision |
+| --- | --- | --- | --- | --- | --- |
+| R1 | Hypatia `orekit_replay` as a release gate. Engine coupling decision above and C09. | No F5 number depends on it. Upstream Hypatia derives mobility from TLE and SGP4 inside its generator and does not document a replacement, so the adapter changes the simulator. | Defer or keep | Defer and keep the native F4 runs | Keep as a release gate |
+| R2 | CesiumJS globe in the first usable release. Visualisation decision above and C06. | Adds no decision number. Helps explain relay geometry to non-specialists. | Defer or keep | Defer | Keep both views |
+| R3 | C11-C13 programme reports in the first release. Programme acceptance decision above. | P1-P3 have no partner data yet. P3 PNT accuracy does not affect delivery. C14 is the delivery ledger. | Move C11-C13 to a programme group or keep | Move | Keep all four |
+| R4 | P1 and P3 controlled partner exchange. Partner participation decision above and C15. | No custodian or real exchange is named. Offline conformance already lets a partner test an adapter. | Defer until a custodian asks or keep | Defer | Keep |
+| E1 | Computed contacts drive sizing. Missing from rev 10. | Orbit results never reached a release verdict. F5 uses assumed windows. | Add, defer or skip | Add | Added as [F6](#f6---computed-contacts-drive-the-decision) |
+| E2 | Tipping-point search. The scientific foundation asks which assumption changes the decision. | Finding the verdict-changing value was manual. | Add, defer or skip | Add | Added to [C10](#c10---satellite-iot-infrastructure-sizing) |
+| E3 | Cost per additional timely observation. The purpose asks whether a second network is worth the equipment. | No output existed even with complete costs. | Add, defer or skip | Add | Added to C10, withheld without complete inputs |
+| E4 | Run difference and miss causes. The purpose asks the analyst to explain a changed result. | Explaining a difference depended on manual joins. | Add, defer or skip | Add | Added to C10 |
+| E5 | Draft measurement request from a tipping point. The sequencing decision asks the science to direct measurement. | The model-to-test handoff was manual. | Add, defer or skip | Add to C16 | Added to [C16](#when-measurements-arrive) without a release prerequisite |
+| E6 | One-command offline reference run. Owner walkthrough. | A second planner needed many separate commands. | Add, defer or skip | Add | Added as the [reference run](#reference-run) |
+| G1 | Product success threshold and stop rules. None in rev 10. | Correctness gates could not show value or stop spending. | Full gate, science only or skip | Full gate | Added as the [product decision gate](#product-decision-gate) |
+
+The owner also decided these details of the added outcomes:
+
+- F6 is a concrete closed-form fixture with frozen geometry, windows and margins.
+- An in-tolerance engine difference that flips an aggregate, device or combined verdict is
+  `indeterminate` with reason `model_sensitivity`.
+- The tipping-point search validates its tested values, reports failed values as `not_run`,
+  preflights the whole sweep, accepts `no_transition` and has a non-monotonic control.
+- `switch_delay` is a cause only when a rerun with the link ready at the switch request saves the observation.
+- The cost comparison reports gain bounds when some observations are only possibly timely.
+- The workspace shows run differences and sweeps in the C06 evidence view.
+- The reference command belongs to release verification.
+- The decision gate times identical deliverables, names its owners and fallbacks, and counts S2
+  evidence only from owner-supplied cases with frozen search coverage. S3 triggers when no decision
+  case exists.
+
+Keeping R1-R4 leaves the engine, visualisation, programme and partner decisions above unchanged.
+Their recorded cost lets stop rules S1-S4 revisit them with evidence.
+
 The product owner decides the release boundary. Engineering reviewers verify feasibility and
 fixtures. Data custodians and partners decide permissions for their resources. The specification
 grants no authority to publish, spend, contact partners or operate equipment.
@@ -203,7 +248,9 @@ grants no authority to publish, spend, contact partners or operate equipment.
 Start with one repository, one typed Python application layer, one worker and isolated compute
 processes. The CLI, API, scheduler and browser share the same validation, run and result contracts.
 Define contracts before consumers and generate the browser client from OpenAPI. All product
-components in this section describe the target design.
+components in this section describe the target design. Two architecture documents explain how parts
+of the specification fit together: [decision support](decision-support.md) and
+[engineering qualification](engineering-qualification.md).
 
 | Boundary | Proposed implementation | Responsibility |
 | --- | --- | --- |
@@ -235,6 +282,16 @@ versioned exchange schemas in `contracts/`, database revisions in `migrations/`,
 in `runners/` and the generated OpenAPI client in `web/`. The worker alone publishes result
 references. The [project rules](../../AGENTS.md#hsn-kit-boundaries) assign tests and dependency
 direction. Introduce each component with the task that uses it.
+
+### Candidate libraries
+
+Two of the owner's libraries are evaluated candidates. Neither is a dependency until a spike at the
+start of its owning task confirms the fit.
+
+| Library | Candidate use | Open questions for the spike | Owning task |
+| --- | --- | --- | --- |
+| [kn-ontology](https://github.com/volod/kn-ontology) | C01 and C05 provenance: immutable source snapshots and their change list, qualified membership statements with separate effective, event and recorded times, retained conflicts, typed units and content keys | Map a membership assertion and an element record to its statements. Its canonical JSON differs from RFC 8785, so HSN revision hashes stay RFC 8785 unless the spike shows one rule can serve both. Measure the cost of its rdflib dependency | `catalogue-revisions` |
+| [ss-common](https://github.com/volod/ss-common) | One contract source that generates Pydantic models, JSON Schema and Parquet schemas, including closed lists such as cause codes and statuses | Generate `observations.parquet` and the cause-code list from one source. Confirm the package is exported and released. Adoption would change the `contracts/` convention in AGENTS.md | `scenario-contracts` |
 
 ### Scenario and run contract
 
@@ -334,9 +391,11 @@ whether offline replay remains possible. A recipient lacking restricted inputs m
 authorised summary without receiving a false reproducibility claim.
 
 Record permitted retention periods for raw and derived data. On mandatory expiry remove protected
-material, retain only allowed provenance and flag affected replays as unavailable. Reject unknown
-fields in input drafts. Readers of compatible output versions may ignore optional additions only if
-their meaning is unchanged.
+material, retain only allowed provenance and flag affected replays as unavailable. A run referenced
+by a stored derived report keeps its record and non-protected files until every such report is
+deleted. Mandatory expiry still removes its protected material and makes each dependent report
+unavailable. Reject unknown fields in input drafts. Readers of compatible output versions may ignore
+optional additions only if their meaning is unchanged.
 
 ### Model boundaries and engineering risks
 
@@ -510,6 +569,69 @@ all four affected bursts. Its 8 of 12 fails the 90% minimum. At 23 s the aggrega
 exactly 1,188 of 1,200 (99%), but devices 98-100 each deliver only 8 of 12, so the combined verdict
 is fail. At 24 s, 1,184 of 1,200 also fails the aggregate test.
 
+### F6 - Computed contacts drive the decision
+
+F5 uses assumed service windows. F6 replaces them with contacts computed from frozen orbits, so the
+orbit engines change a reported verdict. Every value below follows in closed form from the stated
+geometry and is frozen before any engine runs.
+
+**Geometry.** Both constellations use circular Keplerian orbits with zero inclination in CIRS, the
+frame whose pole is the Celestial Intermediate Pole, at the F2 epoch `2026-12-21T00:00:00Z`. Use
+mu = 3.986004418e14 m^3/s^2. The site is at WGS84 latitude 0, longitude 0 and height 0 m, which
+gives a radius of 6,378,137 m and a radial normal. Use zero EOP corrections (UT1-UTC, polar motion
+and celestial pole offsets), an Earth rotation angle rate of 7.292115146706979e-5 rad/s, a 10 deg
+mask and no refraction, light time or aberration. Satellite k of a constellation with N satellites
+starts at phi + 360 k / N degrees east of the site meridian, measured in the direction of motion. An
+engine that cannot represent this frame reports `unsupported` for F6 contacts. Engines may propagate
+in another quasi-inertial frame after rotating the frozen CIRS states into it.
+
+| Constellation | Satellites | Altitude | phi | Pass | Revisit | Contact windows in `[0,3600)` s |
+| --- | --- | --- | --- | --- | --- | --- |
+| A6 | 6 | 1,050 km | 8.5 deg | 850.976 s | 1,146.681 s | `[0,263.0)`, `[558.7,1409.7)`, `[1705.4,2556.4)`, `[2852.1,3600)` |
+| B6 | 6 | 1,150 km | 25.0 deg | 915.960 s | 1,171.810 s | `[225.6,1141.5)`, `[1397.4,2313.3)`, `[2569.2,3485.2)` |
+
+Window boundaries are rounded to 0.1 s. The manifest keeps full precision, and the 30 s margin makes
+the rounding irrelevant to every computed-window count. Assumed windows have no such margin and use
+the three-decimal values below, never the 0.1 s rounding. The first A6 window belongs to satellite
+0, which rose about 587.9 s before the epoch. The window is clipped at the start of the observation
+window. Passes of one constellation never overlap, so no satellite handover occurs within a
+provider. A provider serves a burst when one of its windows covers the interval from 30 s before
+generation, or from the start of the observation window if later, to 30 s after the deadline. Setup
+fails if any pass rise or set lies within 30 s of a burst's generation-to-deadline interval.
+Clipping at 0 s and 3,600 s is exempt. The closest rise or set is 32.1 s away. A6 serves the bursts
+at minutes 0, 10, 15, 20, 30, 35, 40, 50 and 55. B6 serves the bursts at minutes 5, 10, 15, 25, 30,
+35, 45, 50 and 55. So minutes 0, 20 and 40 are A6 only, minutes 5, 25 and 45 are B6 only and the
+other six are served by both.
+
+**Policy and link.** Use the F2 workload, the F5 link and deadline and F2 event order. Begin on A6
+at zero cost when it is available at minute 0, otherwise on the first available provider. Stay on
+the current provider until loss. On loss, switch to the other provider if it is available, otherwise
+acquire the first provider that becomes available. Each switch or acquisition costs 5 s.
+
+| Check | Expected result |
+| --- | --- |
+| Orekit and Brahe contacts | Each engine's windows match the table one-to-one within the C08 rise and set tolerance. |
+| Sizing from computed contacts | A6 alone and B6 alone each deliver 900 of 1,200, with every device at 9 of 12, so both fail. The hybrid delivers 1,200 with every device at 12 of 12 and passes both targets. The Orekit and Brahe windows give identical verdicts. |
+| Negative control | Removing A6 satellite 0 leaves only the minute-0 burst unserved. The hybrid delivers 1,100 and every device delivers 11 of 12. The device minimum passes, the aggregate fails at 91.67% and the combined verdict fails. All 100 misses carry `no_service`. |
+| Assumed versus computed | Planner-style assumed windows repeat each mean pass at its mean revisit interval from minute 0: A6 `[0,850.976)` every 1,146.681 s and B6 `[0,915.960)` every 1,171.810 s. With the same policy and link, the hybrid on assumed windows delivers 915 of 1,200: the minute-15 burst delivers devices 1-15 before B6 ends at 915.960 s, and the bursts at minutes 35 and 55 deliver none. Devices 1-15 reach 10 of 12 and devices 16-100 reach 9 of 12, so the hybrid fails, while the computed hybrid passes. |
+
+The 30 s margin keeps any in-tolerance engine difference from changing a count, so an engine verdict
+difference in F6 fails the fixture. These contacts are geometric visibility under a two-body model
+and carry no operator, RF or perturbation claim. F6 shows that computed and assumed windows can give
+different verdicts. It is a capability demonstration and does not count as evidence for stop rule S2
+in the [product decision gate](#product-decision-gate).
+
+### Reference run
+
+One offline command, `hsn-kit reference`, runs the requested F1-F6 fixtures from their frozen
+manifests. Reference profiles freeze those manifests. Release verification delivers the command,
+because it needs every evaluator. For each fixture it prints expected and observed values, the
+verdict and the evidence path. A fixture whose pinned engine is absent reports `not_run`, never
+`pass`. The overall result is `pass` only when every requested fixture passes. Otherwise it takes
+the worst fixture status in the order `fail`, `indeterminate`, `not_run`. The command exits zero
+only for `pass`. Ordinary CI runs the engine-free fixtures, including F6 sizing from its frozen
+closed-form windows. Engine fixtures run in the heavy or adapter checks.
+
 ## Candidate capabilities
 
 The [registry](#capability-registry) maps the approved first release to work. C01-C15 retain their
@@ -647,9 +769,11 @@ as well as colour. For larger sets expose membership and marginal contribution r
 explicit baseline.
 
 Display contact, eligible service, packet path and observed delivery as distinct layers. Selecting a
-gap or observation reveals inputs, limiting stage, assumptions and evidence. Export permitted
-manifest, summary JSON, tabular CSV and scientific Parquet. Decimation and interpolation affect
-drawing only.
+gap or observation reveals inputs, limiting stage, assumptions and evidence. The evidence view also
+shows the C10 run difference, with changed hashes, changed counts and the cause of each changed
+observation, and the tipping-point brackets. Both follow the same selection, stale-response and
+export rules. Export permitted manifest, summary JSON, tabular CSV and scientific Parquet.
+Decimation and interpolation affect drawing only.
 
 For the spatial check use the intact F4 orbital results. Start with a fresh browser profile and
 external network access blocked. Select R1 on the 2D map at a recorded epoch, switch to the globe,
@@ -740,6 +864,11 @@ adapter leaves the release gate open.
 
 ### C10 - Satellite IoT infrastructure sizing
 
+The [decision support architecture](decision-support.md) shows how the C10 tools share the evaluator
+and ledger. The `decision-evaluations` capability owns the tipping-point search, run difference,
+cost comparison, stored reports, entry points and report lifecycle described below.
+`iot-dimensioning` owns the evaluator and F2, F5 and F6 sizing.
+
 `iot-dimensioning` lets a planner vary device count, placement, reporting period, burst phase,
 payload, expiry, buffer policy, sleep schedule, retransmission limit, link profile and gateway
 resources. Use the same generated observations and seeds across alternatives. Model a device queue
@@ -757,7 +886,10 @@ Require an explicit device minimum for sizing, expressed as a percentage above z
 Apply the C14 bounds separately to the full ledger and to each device over the same window. Report
 counts, bounds and verdicts for both levels. Identify the worst observed fraction, all failing
 devices and all indeterminate devices. A device with no eligible observations remains indeterminate.
-Fail if any required verdict fails, pass only if all pass, otherwise report `indeterminate`.
+Fail if any required verdict fails, pass only if all pass, otherwise report `indeterminate`. When
+contact sets from two engines agree within the C08 tolerance but give a different aggregate, device
+or combined verdict, report the combined verdict as `indeterminate` with reason `model_sensitivity`
+and list the affected verdict levels and devices.
 
 For each target pair list every tested population and combined result, the largest passing test, the
 next higher tested failure if known and the bottleneck. State when none pass or no upper failure was
@@ -776,6 +908,127 @@ withhold a service capacity estimate.
   missed and one censored leaves the combined result indeterminate.
 - **Fail.** Counting only devices that transmitted, sizing by average bit rate alone or discarding a
   lost queue item violates the contract. Flag the inconsistent result and retain its event trace.
+
+**Tipping-point search.** For one named parameter, a declared list of tested values and otherwise
+frozen inputs, evaluate the combined verdict at every tested value. Use the same generator and seed
+throughout. A key present at two tested values identifies the same observation at both, and a
+population change only adds or removes the keys of the affected devices. Report each tested value
+and verdict, every adjacent pair where the aggregate, combined or any device verdict changes, with
+the affected devices, the first failing devices and the binding resource on the failing side. Report
+every change point when there are several. Never interpolate between tested values or assume
+monotonic behaviour. An indeterminate point stays visible and splits a bracket. Before scheduling,
+reject an empty list, duplicate values or values of the wrong type, and order numeric values. A
+tested value whose run fails or is incomplete reports `not_run` and splits a bracket like an
+indeterminate point. Preflight the summed resource estimate of every tested value before starting
+any of them, and reject an over-budget sweep before allocation. A search over a declared range that
+finds no aggregate, combined or device change, and has no `not_run` or indeterminate point, reports
+`no_transition` with the range and step. That is a valid result, not a failure to find a tipping
+point.
+
+Each tested value resolves to its own revision and run under the
+[run contract](#scenario-and-run-contract). A sweep record holds the parameter, tested values,
+declared range, step and child run IDs. The worker publishes the sweep report only after every child
+run is terminal. A failed or cancelled child is `not_run`. Cancelling the sweep cancels its queued
+children, and running children follow the run contract. Repeating a sweep idempotency key with the
+same request returns the same sweep, and a different request with the same key returns 409. The
+report of a cancelled sweep records the sweep as cancelled.
+
+- **Pass.** On F5 with switch delays from 0 to 30 s in 1 s steps, the search reports the combined
+  change between 20 s and 21 s and the aggregate change between 23 s and 24 s. Device 100 fails
+  first, and the binding resource is link time after switch readiness in the four switch bursts.
+  Device verdicts also change at every step from 20|21 to 29|30, adding devices 100 down to 91. On
+  F2 with 55 to 65 devices it reports the change between 60 and 61 with device 61 failing, and the
+  binding resource is the contact capacity of 60 messages per burst.
+- **Non-monotonic control.** A stubbed evaluator returning pass, fail, pass and fail for four tested
+  values yields three change points. Making the third value's run fail yields `not_run` there and
+  splits the brackets around it.
+- **Fail.** Reporting one boundary when the tested values contain two changes, or an interpolated
+  value such as 20.5 s, violates the contract.
+
+**Run difference and miss causes.** Compare two runs that share observation keys. List changed input
+hashes by group (geometry, policy, workload, link and hardware), changed counts per stage and every
+observation whose outcome changed. Give each miss one primary cause from a closed list:
+`no_service`, `switch_delay`, `queued_behind`, `buffer_overflow`, `link_loss`, `processing` or
+`missing_evidence`. Attach the stage and event references. The primary cause is the first matching
+rule in this order:
+
+1. `missing_evidence` when a required trace is absent.
+2. `no_service` when no usable service interval of the chosen policy is long enough to complete the
+   item's transmission by its deadline.
+3. `buffer_overflow` or `link_loss` when the item was dropped at that stage.
+4. `switch_delay` when a switch or acquisition interval overlaps the item's wait and a deterministic
+   rerun of the same queue, with the link ready at the switch request, completes the item by its
+   deadline.
+5. `queued_behind` when service was available but earlier items used it. A switch that overlapped
+   the wait without passing the rerun test in rule 4 is listed as contributing.
+6. `processing` when transmission finished but processing or receipt was late.
+
+List every other matching rule as a contributing cause. Do not compare runs with different
+observation keys. Report the key difference instead.
+
+- **Pass.** Comparing the F5 hybrid runs at 5 s and 30 s lists one changed policy hash and 40
+  changed observations: devices 91-100 in the four switch bursts, each with primary cause
+  `switch_delay` and contributing cause `queued_behind`. Comparing A alone with the 5 s hybrid lists
+  300 changed observations in three bursts, with primary cause `no_service` in the A-alone run.
+- **Capacity control.** In an F5 variant with 121 devices and a 30 s switch, device 121 misses in
+  every burst. In the four switch bursts its primary cause is `queued_behind`, with `switch_delay`
+  contributing, because it misses even with the link ready at the switch request. Devices 91-120 in
+  those bursts keep `switch_delay`.
+- **Partial-contact control.** A single item whose only usable service before its deadline lasts 0.5
+  s, against a 1 s transmission and with nothing queued ahead, has primary cause `no_service`.
+- **Fail.** A miss without a cause, a cause outside the closed list or a comparison across different
+  observation keys fails.
+
+**Cost comparison.** An optional cost profile per option declares the incremental equipment and
+operating cost over a comparison period, the cost unit and the baseline option. An explicit zero is
+a valid cost. With T definitely and U possibly timely observations per option under the C14 rule,
+the gain bounds are `T_option - (T_base + U_base)` and `(T_option + U_option) - T_base`. Report both
+gain bounds and the cost per additional timely observation at each bound. The bounds coincide when
+no observation is possibly timely. Withhold the figure and name the first applicable reason:
+`missing_cost` when any cost, the unit or the baseline is missing, `ledger_mismatch` unless both
+options score identical eligible observation keys, deadlines and scoring rules, `period_mismatch`
+when the period differs from the workload window, and `no_gain` when the lower gain bound is zero or
+negative. Report figures, never a recommendation.
+
+- **Pass.** Use A alone as baseline and a synthetic incremental cost of 600 cost units for the
+  one-hour F5 period on each other option. The 5 s hybrid adds 300 timely observations at 2.00 units
+  each. The 30 s hybrid adds 260 at 2.31 units each, rounded to two decimals. B alone reports
+  `withheld` with reason `no_gain`. If 20 of the 5 s hybrid's timely observations were only possibly
+  timely (T 1,180, U 20), the gain bounds would be 280 and 300 at 2.14 and 2.00 units.
+- **Fail.** Removing the operating cost of the 5 s hybrid yields `withheld` with reason
+  `missing_cost`, never a lower figure. A declared operating cost of zero is used as zero. Comparing
+  60 devices with 100 devices withholds with `ledger_mismatch`, and so do identical keys with a
+  changed deadline.
+
+**Stored reports.** The worker computes each run difference, sweep report and cost report once as a
+derived evaluation under `$DATA_DIR/<method>/<id>/`. It has its own input digest and a manifest that
+names the source run manifests and the evaluator version. A repeated request with the same digest
+returns the stored result. A cost profile is an immutable versioned input with its own digest and
+its own import, display and export permissions, and it is part of the cost report's input digest. A
+sweep report's input digest covers each child's revision digest and terminal outcome, the parent's
+cancellation and the child manifests that exist, so an all-cancelled sweep still has a reproducible
+identity. Reads, cached reads and exports check current authority on every input: each source run
+and the cost profile. An input that is no longer permitted makes the report unavailable. Derived
+evaluations preflight their estimated replay count and storage against the host budget and reject an
+over-budget request before allocation. Cause rule 4 runs one replay per switch event and reuses it
+for every overlapping miss.
+
+**Entry points.** Submit a sweep through `hsn-kit sweep` or `POST /v1/sweeps` and read it through
+`GET /v1/sweeps/{id}`. Request a run difference or a cost report through `hsn-kit compare`, with
+`--cost <profile>` for cost, or `POST /v1/evaluations` with kind `run_difference` or `cost`, and
+read it through `GET /v1/evaluations/{id}`. Cancel a sweep through `hsn-kit sweep cancel` or
+`POST /v1/sweeps/{id}/cancel`. Delete a stored report, including a sweep report, through
+`hsn-kit compare delete` or `DELETE /v1/evaluations/{id}`. These interfaces return 202, 409 and 422,
+honour idempotency keys, treat repeated cancel and delete requests as no-ops, check the caller's
+authority and report field errors exactly as run submission does.
+
+**Report lifecycle.** Derived evaluations follow the run lifecycle: they are queued, run as leased
+attempts with immutable per-attempt files, publish conditionally and retry within a bounded budget.
+Sweep aggregation is enqueued idempotently, keyed by the sweep and the digest of its child set,
+whenever a child run commits a terminal state and again by a worker startup scan for sweeps whose
+children are all terminal and whose report is still awaited. A derived report is awaited, published,
+failed after its retry budget or deleted. Failed and deleted reports are never requeued
+automatically.
 
 **Measurement priority.** In the F5 comparison, report the change from 20 s to 21 s alongside the
 aggregate and device verdicts. The aggregate still passes at 21 s while device 100 falls from 12/12
@@ -929,6 +1182,9 @@ schemas, fixtures and software components, including Hypatia dependencies. A par
 conformance report while retaining restricted measurements locally.
 
 ### C16 - Engineering qualification and production readiness
+
+The [engineering qualification architecture](engineering-qualification.md) describes the workflow,
+components and validation pilot.
 
 `engineering-qualification` helps an engineer answer three questions before reserving a test rig,
 repeating a journey or reviewing a pilot lot. What changed since the reference build? Which checks
@@ -1094,6 +1350,16 @@ assumptions and dependent recommendations. Preserve the original prediction. If 
 revised model to those observations, test it on independent held-out trials before claiming
 agreement.
 
+A C10 tipping-point result can export a draft test-plan entry. It carries the prediction, model and
+build revisions, the bracket, the observable, units and the timing uncertainty needed to tell the
+bracket ends apart, linked to the source report digest. The draft has no authority. The test lead
+edits, freezes and approves it as an ordinary test plan before inspecting any observation. **Handoff
+control.** Exporting the F5 combined bracket between 20 s and 21 s gives a draft for the interval
+from loss of usable service to resumed service. The draft covers each switch direction, A to B and B
+to A, separately, with the offered load and a required expanded uncertainty (k = 2) below 0.5 s,
+half the 1 s bracket width. Editing the draft after observations are inspected creates a new
+evaluation and leaves the original prediction unchanged.
+
 **Offline control.** Use invented records throughout. For profile D, freeze the first host's 80 ns
 prediction, a 10 ns absolute agreement tolerance and the 100 ns product ceiling, with zero fixture
 uncertainty. Withhold the trace, then supply a synthetic replay with a 95 ns peak under the same
@@ -1129,11 +1395,14 @@ certification or live equipment access is authorised.
 | Orekit-driven mobility | Require the intact F4 receipt, the shifted contact and denied transmission, with C09 simulator traces and residuals for both adapter runs. | Native fallback, forwarding-only changes, unmatched events, out-of-tolerance results or missing packet evidence block release. |
 | Sizing evidence | Retain F2 and F5 assumed-service results and the loaded F4 comparison of C10 predictions with the native C09 trace. | A missing or failed loaded check, an accepted two-tick shift or a claim that F4 validates the full sweep blocks release. |
 | Interactive workspace | Run the C06 offline F4 selection check in both views and verify the F1 export at both playback speeds. | Either view is unavailable offline, the selection diverges or the exported connected time differs from 3,580 s. |
+| Computed-contact decision | Run F6 with Orekit and Brahe contacts, its negative control and the assumed-versus-computed comparison. | Contacts outside tolerance, a verdict difference between engines, a setup margin under 30 s, an unpredicted change in the control or an assumed-window result presented as computed. `unsupported` contacts from either engine leave this row open. |
+| Decision tools | Reproduce the C10 tipping-point, run-difference and cost controls on F2 and F5. Run `hsn-kit reference` offline on the engine-free fixtures. | A missed or interpolated change point, a miss without a cause, a cost figure from incomplete inputs or a `not_run` fixture reported as a pass. |
+| Product decision gate | Record the manual baseline, the planner result against the success threshold and the status of each stop rule. | A missing baseline or record. A failed threshold or triggered stop rule goes to the owner and does not withhold verified claims. |
 | Planning value | A reviewer predicts F1-F3 and F5, verifies identical F2 observation keys across the four F5 policies, identifies a binding resource and explains the effect of one parameter change. | Only geometry is available, the workload differs across policies, results cannot be reconciled to the ledger or a synthetic result is presented as field capacity. |
 | Programme evidence | Require four passing reports covering P1 recovery, P2 switching in both directions, P3 shared PNT and P4 consumer delivery. Check evidence classes and permission scope. | Any missing report, skipped case, incorrect verdict or unsupported physical acceptance blocks release. |
 | Partner exchange | Run C15 offline conformance checks for P1-P4 and the controlled bundle and redaction checks for both P1 and P3. | A missing check, unauthorised disclosure, permission applied across programmes or false replay claim blocks release. |
 | Portability and recovery | Exercise a second adapter, an invalid import, a cancelled attempt, a stale worker and a restricted export. | An earlier result is overwritten, invalid data become current or restricted inputs escape. |
-| Performance | On named hardware measure a proposed 24 h run for 100 objects and 10 sites, including peak memory, runtime, disk use and first displayed frame. Reconcile with a small brute-force subset. | A configured host budget is exceeded or filtering loses a valid event. Record the actual budget before running this test. |
+| Performance | On named hardware measure a proposed 24 h run for 100 objects and 10 sites, including peak memory, runtime, disk use and first displayed frame. Also measure one high-miss run difference with its cause replays and storage. Reconcile with a small brute-force subset. | A configured host budget is exceeded or filtering loses a valid event. Record the actual budget before running this test. |
 
 Before scoring, the engineering reviewer freezes a fixture manifest per supported profile with input
 digests, expected outputs, tolerances and host limits. For performance use a cold point comparison,
@@ -1148,6 +1417,47 @@ scientific integration requires actual execution on a declared compatible host. 
 builds, data bundles, toolchains and seeds. Compare canonical scientific results within declared
 tolerances, excluding execution IDs and wall-clock metadata. Preserve unsuccessful trials.
 
+### Product decision gate
+
+Correct fixtures show that the software works. This gate checks that it helps a planner decide and
+names the results that stop further investment.
+
+**Manual baseline.** Before release verification, an analyst who has not used HSN Kit answers one
+decision case with the current workflow: catalogue pages, a separate orbit tool and a spreadsheet.
+When the owner supplies no analyst, an engineering reviewer who has not used HSN Kit does this. The
+baseline analyst is never the person who produces the reference evaluation, and must not have seen
+the case's expected values, including those printed for F6. Record elapsed working time, per-device
+verdicts and located misses. Use an owner-supplied redacted case, or F6 when none is supplied.
+Before the planner starts, the engineering reviewer produces and freezes the reference evaluation of
+the case: expected verdicts, failing devices and expired observations.
+
+**Success threshold.** On the same case, a planner who did not build HSN Kit must meet all of these
+within one working day of receiving the inputs, excluding installation:
+
+- Produce the same deliverables as the manual baseline, per-option aggregate and device verdicts,
+  failing devices and expired observations, in at most 50% of the baseline elapsed time. Only these
+  shared deliverables are timed against the baseline.
+- Miss no failing device and no expired observation found by the reference evaluation.
+- Also produce a tipping-point bracket or a `no_transition` result over the declared range for at
+  least one assumption, and the C10 measurement priority.
+- Let a second planner reproduce every count offline without manual joins.
+
+The owner records whether the result confirmed or changed the planning decision. A confirming result
+still counts.
+
+**Stop rules.** S1-S3 stop expansion beyond the verified first release until the owner records a new
+decision. S4 returns a release-boundary question to the owner.
+
+| ID | Result that stops | Consequence |
+| --- | --- | --- |
+| S1 | The manual baseline reaches the same verdicts and misses in equal or less time. | Keep F1-F6 and C10. Fund no further engine or workspace work. |
+| S2 | Across every owner-supplied case, computed contacts never change an aggregate, device or combined verdict relative to planner-style assumed windows, and every tipping point lies outside the realistic range. Before the review the programme lead freezes that range and a maximum step for each swept parameter. Only sweeps that meet this coverage count. Without a declared range, or wherever an interval bounded by a `not_run` or indeterminate point remains, S2 cannot trigger and stays open. | Freeze orbit and packet fidelity at the current gates. Prioritise workload and switching measurements. |
+| S3 | No owner-supplied decision case exists at release verification. A missing cost profile alone only withholds economic figures. | Ship the fixture-verified tool, withhold field sizing and start no new capability work until a case arrives. |
+| S4 | A pinned engine cannot build and run its fixtures on the declared host within a two-week engineering timebox. | The owner decides the release boundary for that profile, as the open questions require. No release gate is narrowed without that decision. |
+
+The gate tests value, not correctness. A failed gate never turns a passing scientific claim into a
+failure. A passing gate grants no field, operator or economic claim.
+
 ### Open questions and decision owners
 
 | Question | Owner and evidence | If unresolved |
@@ -1156,6 +1466,7 @@ tolerances, excluding execution IDs and wall-clock metadata. Preserve unsuccessf
 | Can the pinned engines support the common profile on the intended workstation? | Engineering lead records an actual build, valid comparison, resource envelope and one induced failure. | Narrow the unsupported profile explicitly or revisit the release boundary. Never report a skipped engine as validated. |
 | Can the partner expose a qualifying flight path and switching logs? | Trial owner obtains permitted route evidence and per-operator terms for P1 and P2. | Limit the claim to observed endpoint behaviour or simulation. |
 | Which signals, platforms, independent clocks and consumer profiles are authorised? | P3 and P4 leads document permissions, independent truth, quality limits, deadlines and acknowledgements. | Keep affected physical claims open. Do not infer a threshold from fixture data. |
+| Which decision case, cost profile and analyst does the product decision gate use? | Owner and planner supply a redacted case, an optional cost profile and an analyst for the manual baseline. The programme lead declares the realistic range and maximum step for each swept parameter. | Use F6 and an engineering reviewer for the baseline. Without a case, stop rule S3 applies at release verification. Without a range, S2 stays open. |
 | Which artifacts can be shared? | Project and data owners specify licences, redistribution rights and redaction for each source and dependency. | Keep restricted inputs private and use synthetic conformance examples. |
 
 Approval establishes the release requirements. Engineering measurements, physical evidence and
@@ -1195,13 +1506,14 @@ distribution `hsn-kit` and import `hsn_kit` from `src/hsn_kit/`. The product com
 The checkout planning command is `hsn-kit-plan`.
 
 **Boundary.** Setup covers identity, layout, contributor steering and the reviewed first product
-plan. Product implementation waits for explicit owner approval of the reviewed setup and order. The
-[release boundary](#proposed-first-release) and
-[evaluation criteria](#evaluation-and-owner-decisions) remain those of approved revision 10.
+plan. The owner approved the reviewed setup and task order, as recorded in the
+[setup record](../impl/records/0002-project-identity-personalize-template-project.md#acceptance-evidence).
+The [release boundary](#proposed-first-release) and
+[evaluation criteria](#evaluation-and-owner-decisions) remain those of approved revision 11.
 
 **Evaluation.** Verify `hsn-kit info` against the typed import and installed metadata. Check both
-entry points, the source archive, wheel, contributor instructions and active links. The plan must
-keep product tasks waiting until setup acceptance and expose eligible work after the transition.
+entry points, the source archive, wheel, contributor instructions and active links. After setup
+acceptance the plan exposes eligible product work.
 
 ## Documentation and planning integrity
 
@@ -1239,7 +1551,7 @@ outside the initial software release.
 | 2 | `project-identity` | shipped | Installed import, both commands, wheel and source archive agree on HSN Kit | [Product core](../impl/current/product-core.md) |
 | 3 | `documentation-integrity` | shipped | Link, registry-plan, lane, metadata, ordering, prerequisite, group audit, forward-language, closed-research, records-index and code-fence checks pass on fixtures and the repository tree | [Documentation checks](../guide/development.md#documentation-checks) |
 | 4 | `scenario-contracts` | planned | Equivalent drafts hash alike, invalid fields fail before scheduling and prior revisions survive conversion | - |
-| 5 | `reference-profiles` | planned | Frozen synthetic manifests specify expected counts, controls and resource limits before scoring | - |
+| 5 | `reference-profiles` | planned | Frozen synthetic manifests, including closed-form F6 contacts, specify expected counts, controls and resource limits before scoring | - |
 | 6 | `run-lifecycle` | planned | Concurrent submits create one run, stale workers lose publication and expired inputs block replay | - |
 | 7 | `catalogue-revisions` | planned | Two acquisitions retain one payload and lossless IDs, excluding post-cutoff data | - |
 | 8 | `orbital-geometry` | planned | Near and deep vectors meet 10 m and 0.01 m/s with LEO, MEO, GEO and refined passes | - |
@@ -1249,15 +1561,16 @@ outside the initial software release.
 | 12 | `workload-ledger` | planned | F2 freezes 1200 observations, 76800 bytes and deterministic FIFO predictions before trace inspection | - |
 | 13 | `monitoring-delivery` | planned | P4 F3 gives 1140 timely and 1170 unique receipts. A hub substitution drops timely to 1139 | - |
 | 14 | `packet-simulation` | planned | F4 native, cut, loaded and Orekit-driven runs expose actual hops, waits, link changes and receipts | - |
-| 15 | `iot-dimensioning` | planned | F2 passes 60 and fails 61, F5 gives 900/700/1200/1160 and rejects device starvation | - |
-| 16 | `scenario-inputs` | planned | Equivalent edits agree. Two due clients fetch once and non-200 or invalid data suspend polling across restart | - |
-| 17 | `comparison-workspace` | planned | R1 and R2 selections agree offline across both views. F1 exports retain 3580 s at both speeds | - |
-| 18 | `orbital-relay-evidence` | planned | P1 traces consecutive ISLs and recovers in 3 s. Truncation at 14 s censors recovery | - |
-| 19 | `provider-interoperability` | planned | P2 records 2 s ready and 3 s to payload, and rejects the 5 s reverse transition | - |
-| 20 | `shared-pnt` | planned | P3 preserves -20 ns and 5 m for two consumers. Missing clock truth invalidates timing alone | - |
-| 21 | `adapter-conformance` | planned | Independent F3 reader agrees offline, P1-P4 reject unknown majors and P1/P3 bundles enforce scope | - |
-| 22 | `release-verification` | planned | A second planner locates 40 F5 misses offline. Authorised replay, performance and the full release matrix pass | - |
-| 23 | `engineering-qualification` | planned | Resolve affected units and retests, reject stale approvals, reproduce four positive and negative profiles offline and preserve first-pass yield | - |
+| 15 | `iot-dimensioning` | planned | F2 passes 60 and fails 61, F5 gives 900/700/1200/1160 and rejects device starvation. F6 computed contacts give 900/900/1200 and the assumed windows 915 | - |
+| 16 | `decision-evaluations` | planned | F5 sweep brackets 20-21 s with device changes to 30 s, 40 misses carry `switch_delay`, 300 extra timely cost 2.00 each and 60 against 100 devices is refused. A crash after the last child yields one report | - |
+| 17 | `scenario-inputs` | planned | Equivalent edits agree. Two due clients fetch once and non-200 or invalid data suspend polling across restart | - |
+| 18 | `comparison-workspace` | planned | R1 and R2 selections agree offline across both views. F1 exports retain 3580 s at both speeds. Diff and sweep panels discard stale responses | - |
+| 19 | `orbital-relay-evidence` | planned | P1 traces consecutive ISLs and recovers in 3 s. Truncation at 14 s censors recovery | - |
+| 20 | `provider-interoperability` | planned | P2 records 2 s ready and 3 s to payload, and rejects the 5 s reverse transition | - |
+| 21 | `shared-pnt` | planned | P3 preserves -20 ns and 5 m for two consumers. Missing clock truth invalidates timing alone | - |
+| 22 | `adapter-conformance` | planned | Independent F3 reader agrees offline, P1-P4 reject unknown majors and P1/P3 bundles enforce scope | - |
+| 23 | `release-verification` | planned | A second planner locates 40 F5 misses offline. The reference command reports every fixture. F6, authorised replay, performance and the full release matrix pass. The decision gate result is recorded | - |
+| 24 | `engineering-qualification` | planned | Resolve affected units and retests, reject stale approvals, reproduce four positive and negative profiles offline, preserve first-pass yield and keep exported measurement drafts without authority | - |
 
 ## Extending This Specification
 
@@ -1286,6 +1599,10 @@ work, available behaviour and unresolved evidence from repository files alone.
 HSN Kit succeeds for a planner when a second reviewer can replay the same observation stream,
 explain a changed delivery result, identify a resource limit and trace an individual product back to
 the source. Each physical programme succeeds only when its own evidence conditions are satisfied.
+
+The product succeeds for the owner only when it meets the
+[product decision gate](#product-decision-gate) threshold. A triggered stop rule takes precedence
+over new capability work.
 
 For C16, an engineer must be able to trace a build change to specific units and mandatory retests,
 distinguish proposed reuse from approval and reproduce the decision after a partner replacement.

@@ -14,7 +14,7 @@ This decision concerns the order of work. The shared qualification design remain
 ## Implementation and decisions
 
 The owner selected the shared workflow in the
-[design brief](../../designs/engineering-qualification.md).
+[design brief](../../design/engineering-qualification.md).
 [C16](../../design/spec.md#c16---engineering-qualification-and-production-readiness) defines how a
 build change leads to specific retests, review or proposed evidence reuse. The four profiles cover
 switching, local assembly, stability in motion and timing and positioning. They can be combined
