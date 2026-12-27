@@ -13,9 +13,9 @@ from markdown_it.rules_block import StateBlock, reference
 from markdown_it.rules_inline import StateInline, image, link
 from markdown_it.token import Token
 
-from agent_py.quality.markdown_fences import unclosed_fences
-from agent_py.quality.markdown_sections import read_sections
-from agent_py.quality.project_root import discover_project_root
+from hsn_kit.quality.markdown_fences import unclosed_fences
+from hsn_kit.quality.markdown_sections import read_sections
+from hsn_kit.quality.project_root import discover_project_root
 
 _LOG = logging.getLogger(__name__)
 

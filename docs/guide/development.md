@@ -1,8 +1,7 @@
 # Development Guide
 
-This guide describes the tooling, starter command, documentation checks, and agent adapters that
-every project copied from the template starts with. The project's own product behavior is indexed
-under [current implementation](../impl/current.md).
+Use this guide for HSN Kit development, local and CI checks and agent instructions. See
+[product core](../impl/current/product-core.md) for the installed interface.
 
 ## Setup
 
@@ -17,7 +16,7 @@ make run
 `make bootstrap` creates `.venv` from the lockfile with the development tools and Python 3.12, whatever
 Python the system has. uv downloads that version when it is missing. For another supported version, name
 it: `make bootstrap PYTHON_VERSION=3.13`. Make targets use this environment. Run the installed plan
-command from it with `.venv/bin/agent-py-plan`.
+command from it with `.venv/bin/hsn-kit-plan`.
 
 The lockfile is committed. After changing dependencies in `pyproject.toml`, run `make lock` and
 include the resulting `uv.lock` change.
@@ -34,9 +33,9 @@ targets by section in include order. Add a target to the group it belongs to, wi
 ## Quality workflows
 
 `make ci` is the required merge gate. GitHub Actions runs its explicit alias, `make ci-github`, on
-Python 3.12 and 3.13 after `uv sync --locked --extra dev`. It checks formatting, Ruff rules, mypy,
-complexity, shell scripts, Markdown style, documentation links, specification and plan integrity,
-and tests.
+Python 3.12 and 3.13 after `make bootstrap` with the same Python version. It checks formatting, Ruff
+rules, mypy, complexity, shell scripts, Markdown style, documentation links, specification and plan
+integrity, and tests.
 
 Ruff also refuses `print()` (`T20`), an `except` that swallows every exception (`BLE`), and dates
 without a time zone (`DTZ`). mypy runs in strict mode.
@@ -58,7 +57,6 @@ and showing that a representative defect still fails it.
 | Editing | The smallest relevant example or regression |
 | Finish a task | `make ci-task` plus named gates and any missing risk-specific checks |
 | Merge | Complete service-free `make ci` on supported Python versions |
-| Shared storage, format or privileges | `make ci-full` before the merge |
 | Group audit | `make ci-release` on the audited inputs and the group's own boundary checks |
 | Release | `make ci-release` plus installation, upgrade, recovery and environment evidence |
 
@@ -69,7 +67,7 @@ runs only Markdown, links and plan checks for prose alone. Both compare the work
 including staged and untracked files. Use `BASE=<revision>` for an earlier starting point. The
 selection includes any other pending work in that diff.
 
-`src/agent_py/quality/task_policy.py` maps production paths to unit suites and named transaction
+`src/hsn_kit/quality/task_policy.py` maps production paths to unit suites and named transaction
 cases. Paths under `BOUNDARIES` also run the corresponding service-free domain suite.
 `tests/task_gate.py` collects candidate files without starting services. It uses pytest markers
 after fixture resolution to run ordinary changed tests and the required service cases once. Heavy
@@ -78,9 +76,8 @@ tests in changed files run separately. A missing case or a skipped required test
 Use the selection as a minimum. Run the actual regression even when its file did not change. For
 persistence, permissions or concurrency, verify the smallest real failure across that boundary.
 Update the map when ownership changes. Unmapped inputs, shared fixtures, deleted tests, migrations,
-shared contracts, journals and an empty diff widen to the group gate. Before an unfinished group
-hands off a result or another group builds on it, run the group gate early. Use the full gate
-directly whenever impact is unclear.
+shared contracts, journals and an empty diff select every unit test and every named transaction case.
+The other service tests run in the group gate, at the group audit.
 
 `make ci-full` records a successful run in `$DATA_DIR/cache/full-suite.json`, outside Git.
 `make plan-status` reports whether the pass covers current inputs. The digest includes new files and
@@ -101,7 +98,7 @@ With the first service, name the required history node in `GROUP_CASES` and its 
 correction, withdrawal, interruption after durable append, retry, reviewed ownership change and
 private data. Check independent expected and forbidden rows. Recover twice from durable inputs,
 compare with the live projection and ensure the inputs did not change. Keep independent transaction,
-privilege and migration checks. Require each named case to execute. The starter permits empty
+privilege and migration checks. Require each named case to execute. The gates permit empty
 service and heavy tiers until configured.
 
 Use `LOCAL_ADAPTERS` for disposable adapter targets and the paths that require them during a task.
@@ -132,10 +129,20 @@ the first tests that need it.
 - Lock the tables before emptying them in a transaction that also changes their grants. Otherwise it
   can deadlock with PostgreSQL's automatic `ANALYZE`.
 - Do not test the test tooling at length. One test for each promise is enough.
-- Size parallel workers to the free memory, let tests wait while memory is short, and run heavy
-  tests one at a time on a weak computer.
+- Size parallel workers to the CPUs and the free memory, let tests wait while memory is short, and run
+  heavy tests one at a time on a weak computer.
+- Let the limits of the service follow the computer too. PostgreSQL allows 100 connections by default.
+  With 6 for each worker, every computer stops at 15 workers, however many CPUs it has. Set
+  `max_connections` from the CPU count when the service starts, and check that its lock table fits.
+- Turn on parallel service tests with `SERVICE_PARALLEL` in `make/config.mk` only after each process
+  has databases of its own.
 
 ### Parallel runs
+
+Unit tests run in parallel processes (pytest-xdist). `tests/parallel_runs.py` starts one for each CPU
+that has 0.5 GiB of free memory, so a larger computer uses its resources without a setting. The run
+prints the count. `PYTEST_WORKERS=<n>` overrides it and `PYTEST_WORKERS=0` runs one process. Give each
+test its own files and no order.
 
 A computer with enough memory can run service tests, heavy tests and an adapter gate at the same time.
 Before a project allows it, each of these must hold:
@@ -221,16 +228,10 @@ Ruff, mypy, pytest, and complexipy caches stay below the same root. `.gitignore`
 artifacts, local environments, secrets, caches, and root build outputs without hiding same-named
 source subpackages.
 
-## Starter identity
+## Installed commands
 
-The `agent_py` package provides a typed `ProjectInfo` value through `project_info()`. It reports
-the distribution name, import package, and installed version, with a source-checkout fallback when
-distribution metadata is unavailable. `src/agent_py/cli.py` owns argument parsing, and
-`agent-py info`, run by `make run`, logs the same identity as a packaging and executable-path smoke
-test. `tests/test_metadata.py` and `tests/test_cli.py` cover the API and command boundary.
-
-Replace this identity during [project customization](project-start.md#customize-the-project)
-after the owner approves the specification.
+[Product core](../impl/current/product-core.md) documents the typed import, the `hsn-kit info` and
+`hsn-kit-plan` entry points, errors and build verification.
 
 ## Documentation checks
 
@@ -243,24 +244,24 @@ closes each nonempty set of required or optional work. That task must have a non
 task in the set. The optional audit must also wait on required work. The check sees the graph.
 Reviewers verify the two verdicts, independence and evidence.
 
-`make plan-status` and `agent-py-plan` use `plan_summary.py`. They count work and surface lane
+`make plan-status` and `hsn-kit-plan` use `plan_summary.py`. They count work and surface lane
 priority after filtering tasks whose explicit prerequisites are still open. Contributors verify
 manual prerequisites before taking a task.
 
 `make plan-status` ends with a session prompt for the next ready task in each lane, and
-`make plan-prompt LANE=agent|human` (or `agent-py-plan prompt <lane>`) prints only that prompt for
+`make plan-prompt LANE=agent|human` (or `hsn-kit-plan prompt <lane>`) prints only that prompt for
 an agent CLI. `plan_prompt.py` keeps one template per lane and fills in only the task ID, so a
 hand-edited task cannot break it. The prompt sends the agent to `make plan-task`, the project rules
 and the [threshold for new tasks](planning-workflow.md#task-threshold). A lane with no ready task
 gets no prompt, and `plan-prompt` exits with status 1.
 
-`make plan-diff` (or `agent-py-plan diff [BASE]`) compares the plan at a Git revision with the working
+`make plan-diff` (or `hsn-kit-plan diff [BASE]`) compares the plan at a Git revision with the working
 tree by task ID. `plan_diff.py` lists removed tasks with their task records, added tasks, and
 changed tasks with the names of the fields that changed, after the before and after counts. The
 default revision is where the branch left `main`; `BASE=<rev>` selects another, and an unknown
 revision exits with status 1.
 
-`make plan-task TASK=<id>` (or `agent-py-plan task <id>`) prints what is needed to start one open
+`make plan-task TASK=<id>` (or `hsn-kit-plan task <id>`) prints what is needed to start one open
 task, so that nobody has to read the whole plan and specification. `plan_brief.py` renders it from
 the current files:
 
@@ -276,8 +277,8 @@ The brief goes to standard output. An unknown ID exits with status 1 and names c
 with integrity findings is still printed, with a warning. `markdown_sections.py` splits a document
 into headings and line ranges for this command and for the link check.
 
-The plan and documentation commands read Markdown with `markdown-it-py`, the one runtime dependency of
-the template. `tests/test_installed_commands.py` fails when an installed command imports a package that
+The plan and documentation commands read Markdown with `markdown-it-py`, the runtime Markdown
+parser. `tests/test_installed_commands.py` fails when an installed command imports a package that
 only the `dev` extra installs.
 
 `make lint-spec-plan` also runs `research_register.py` over the
@@ -358,8 +359,8 @@ Use repository checks to enforce testable rules and keep detailed procedures in 
   working-directory path. [Codex instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 - Claude Code expands the `@AGENTS.md` import in [CLAUDE.md](../../CLAUDE.md).
   Use `/memory` to inspect loaded instructions. [Claude Code memory](https://code.claude.com/docs/en/memory)
-- Cursor Agent uses the root policy directly. Projects copied from the template can add scoped
-  project rules for directory-specific guidance. [Cursor rules](https://cursor.com/docs/rules)
+- Cursor Agent uses the root policy directly. Keep directory-specific guidance consistent with it.
+  [Cursor rules](https://cursor.com/docs/rules)
 - [GEMINI.md](../../GEMINI.md) routes Gemini contributors to the shared policy.
 - For another CLI, include a request to read `AGENTS.md` in the opening prompt or reference it
   from a tool-specific instruction file. Verify the agent can state the current constraints

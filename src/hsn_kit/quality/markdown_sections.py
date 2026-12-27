@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from agent_py.quality.markdown_fences import without_fences
+from hsn_kit.quality.markdown_fences import without_fences
 
 _HEADING = re.compile(r"^(#{1,6}) (.+)$")
 

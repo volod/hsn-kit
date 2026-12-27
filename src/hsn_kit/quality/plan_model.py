@@ -4,14 +4,14 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from agent_py.quality.markdown_fences import without_fences
+from hsn_kit.quality.markdown_fences import without_fences
 
 REGISTRY_HEADING = "## Capability Registry"
 AGENT_SECTION = "Agent Implementation Tasks"
 HUMAN_SECTION = "Human-Assisted Tasks"
 PLAN_SECTIONS = (AGENT_SECTION, HUMAN_SECTION)
 STRONG_HOST = "STRONG"
-"""Value of the `Host` field: the task needs a computer that `agent_py.quality.host` does not call weak."""
+"""Value of the `Host` field: the task needs a computer that `hsn_kit.quality.host` does not call weak."""
 
 _ROW = re.compile(r"^\|(?P<cells>.+)\|\s*$")
 _CAPABILITY = re.compile(r"^`(?P<id>[a-z0-9-]+)`$")

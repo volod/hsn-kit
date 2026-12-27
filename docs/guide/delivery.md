@@ -25,8 +25,7 @@ and history changes.
    the smallest coherent change and a rerun. Check the real entry point and the failure path
    yourself. Inspect `git diff`, staged changes and new files. Look for hidden defaults,
    duplicate rules, new dependencies, unrelated cleanup and gaps in test assertions.
-4. **Prove.** Gather the declared evidence. The agent runs the [task review](task-review.md) of a
-   code task in a fresh subagent and resolves its findings. Then follow the
+4. **Prove.** Gather the declared evidence. An ordinary task gets no review agent. Then follow the
    [completion transition](planning-workflow.md#completion-transition) on the branch. Run
    `make ci-task` and `git diff --check` on the final task tree. Report failures and skips. Require
    `make ci` before merge. Keep an unmet task open. An open draft PR can collect feedback while it
@@ -99,16 +98,17 @@ run `make quality` and review CI. Record the owner's release decision separately
 Plan two final reviews per capability across both lanes. Use a specification audit task followed
 by a code quality audit task. Give only the last task the
 [Group audit field](planning-workflow.md#group-audits). For a small group both reviews can share
-one closing task with two explicit verdicts. The second starter task uses this form. Its reviewer
+one closing task with two explicit verdicts. The HSN Kit setup review uses this form. Its reviewer
 checks the spec against the owner's inputs and plan, then checks the customization diff and
 tooling. Future product behavior still needs its own audits.
 
-Use a fresh session with a different model or a different reasoning effort from the implementer.
-The owner can give the prompts below to another CLI. Supply the approved spec, original contracts,
-group PRs or full diff range, fixtures, current docs and verification commands. Include earlier
-merged changes in the group. Withhold the author's conclusions until the reviewer has formed
-an independent view. If no suitable review is available, leave the audit open and arrange a
-human handoff. Never claim a model switch or a run that did not happen.
+Use a fresh session with a different model or a different reasoning effort from the implementer. The
+owner can give the prompts below to another CLI. Supply the approved spec, original contracts, group
+PRs or full diff range, fixtures, current docs and verification commands. Include earlier merged
+changes in the group. Withhold the author's conclusions until the reviewer has formed an independent
+view. If no suitable review is available, leave the audit open and arrange a human handoff. Never
+claim a model switch or a run that did not happen. When the session that owns the audit also wrote
+the code, a fresh subagent gives the independent view: follow the [group review](task-review.md).
 
 ### Specification audit
 

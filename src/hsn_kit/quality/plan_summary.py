@@ -7,20 +7,20 @@ from collections import Counter
 from collections.abc import Sequence
 from pathlib import Path
 
-from agent_py.quality.full_suite import status_line
-from agent_py.quality.host import GIB, is_weak, total_memory
-from agent_py.quality.plan_brief import UnknownTaskError, task_brief
-from agent_py.quality.plan_dependencies import prerequisites
-from agent_py.quality.plan_diff import PlanRevisionError, plan_diff_lines
-from agent_py.quality.plan_integrity import PLAN_DOC, integrity_findings
-from agent_py.quality.plan_model import (
+from hsn_kit.quality.full_suite import status_line
+from hsn_kit.quality.host import GIB, is_weak, total_memory
+from hsn_kit.quality.plan_brief import UnknownTaskError, task_brief
+from hsn_kit.quality.plan_dependencies import prerequisites
+from hsn_kit.quality.plan_diff import PlanRevisionError, plan_diff_lines
+from hsn_kit.quality.plan_integrity import PLAN_DOC, integrity_findings
+from hsn_kit.quality.plan_model import (
     AGENT_SECTION,
     HUMAN_SECTION,
     Task,
     read_tasks,
 )
-from agent_py.quality.plan_prompt import LANE_SECTIONS, task_prompt
-from agent_py.quality.project_root import discover_project_root
+from hsn_kit.quality.plan_prompt import LANE_SECTIONS, task_prompt
+from hsn_kit.quality.project_root import discover_project_root
 
 _LOG = logging.getLogger(__name__)
 

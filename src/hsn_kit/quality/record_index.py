@@ -8,9 +8,9 @@ from dataclasses import dataclass
 from itertools import pairwise
 from pathlib import Path
 
-from agent_py.quality.doc_links import definitions, link_targets
-from agent_py.quality.markdown_fences import without_fences
-from agent_py.quality.project_root import discover_project_root
+from hsn_kit.quality.doc_links import definitions, link_targets
+from hsn_kit.quality.markdown_fences import without_fences
+from hsn_kit.quality.project_root import discover_project_root
 
 _LOG = logging.getLogger(__name__)
 

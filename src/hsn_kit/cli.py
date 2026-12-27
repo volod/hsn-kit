@@ -1,10 +1,10 @@
-"""Command-line entrypoint for starter project diagnostics."""
+"""Command-line entrypoint for HSN Kit diagnostics."""
 
 import argparse
 import logging
 from collections.abc import Callable, Sequence
 
-from agent_py.metadata import project_info
+from hsn_kit.metadata import project_info
 
 _LOG = logging.getLogger(__name__)
 
@@ -17,7 +17,7 @@ def _show_info() -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     """Build the command parser independently for tests and future subcommands."""
-    parser = argparse.ArgumentParser(prog="agent-py")
+    parser = argparse.ArgumentParser(prog="hsn-kit")
     subcommands = parser.add_subparsers(dest="command", required=True)
     info = subcommands.add_parser("info", help="show the installed project identity")
     info.set_defaults(run=_show_info)

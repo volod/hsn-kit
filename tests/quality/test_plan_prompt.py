@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from agent_py.quality.plan_model import AGENT_SECTION, HUMAN_SECTION, PLAN_SECTIONS
-from agent_py.quality.plan_prompt import LANE_SECTIONS, PROMPT_TEMPLATES, task_prompt
-from agent_py.quality.plan_summary import main, summary_lines
+from hsn_kit.quality.plan_model import AGENT_SECTION, HUMAN_SECTION, PLAN_SECTIONS
+from hsn_kit.quality.plan_prompt import LANE_SECTIONS, PROMPT_TEMPLATES, task_prompt
+from hsn_kit.quality.plan_summary import main, summary_lines
 from tests.quality._plan_fixture import plan_with, task_block, write_project
 
 
@@ -23,13 +23,13 @@ def test_every_lane_has_a_single_line_prompt_naming_the_task_command() -> None:
         assert prompt.isascii()
 
 
-def test_agent_prompt_carries_discovered_work_and_review_rules() -> None:
+def test_agent_prompt_carries_discovered_work_and_group_review_rules() -> None:
     prompt = task_prompt("build-feature", AGENT_SECTION)
 
     assert "Discovered work" in prompt
     assert "only for a finding that meets the task threshold" in prompt
     assert "drop the others with a reason" in prompt
-    assert "task review" in prompt
+    assert "Start an independent review only when the task is a group audit" in prompt
     assert "Do not commit." in prompt
 
 

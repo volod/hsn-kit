@@ -4,8 +4,8 @@ This directory separates product intent, forward work, current behavior, and con
 
 ## Start here
 
-- [From an idea to a first plan](guide/project-start.md) guides the owner through spec creation
-  or audit, template customization and task generation.
+- [Project start](guide/project-start.md) records the process for approving scope, identity and the
+  first plan.
 - [Learning path](guide/delivery.md#learning-path-for-maintainers) gives maintainers exercises
   for reviewing one change at a time and preparing a first release.
 - [Product specification](design/spec.md) defines purpose, scope, boundaries, capabilities, and
@@ -16,8 +16,8 @@ This directory separates product intent, forward work, current behavior, and con
   what would reopen each.
 - [Planning workflow](guide/planning-workflow.md) explains task lanes and the capability lifecycle.
   See the [worked example](guide/plan-example.md) for a complete task group.
-- [Development guide](guide/development.md) covers setup, quality workflows, and the checks and
-  agent adapters that come with the template.
+- [Development guide](guide/development.md) covers setup, quality workflows, and the HSN Kit checks
+  and agent adapters.
 - [Project rules](../AGENTS.md) govern agent and contributor behavior.
 
 ## Document ownership

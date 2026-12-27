@@ -4,11 +4,11 @@ from pathlib import Path
 
 import pytest
 
-from agent_py.quality import plan_brief
-from agent_py.quality.host import GIB
-from agent_py.quality.plan_brief import SPEC_TEXT_LIMIT, UnknownTaskError, task_brief
-from agent_py.quality.plan_model import read_tasks
-from agent_py.quality.plan_summary import main
+from hsn_kit.quality import plan_brief
+from hsn_kit.quality.host import GIB
+from hsn_kit.quality.plan_brief import SPEC_TEXT_LIMIT, UnknownTaskError, task_brief
+from hsn_kit.quality.plan_model import read_tasks
+from hsn_kit.quality.plan_summary import main
 from tests.quality._plan_fixture import SPEC, plan_with, task_block, write_project
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]

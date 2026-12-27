@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from agent_py.quality import markdown_format
-from agent_py.quality.markdown_format import changed_documents, format_markdown, main
+from hsn_kit.quality import markdown_format
+from hsn_kit.quality.markdown_format import changed_documents, format_markdown, main
 
 LONG = "A paragraph that is much longer than the limit of forty characters.\n"
 WRAPPED = "A paragraph that is much longer than the\nlimit of forty characters.\n"

@@ -1,4 +1,4 @@
-# AGENTS.md project rules
+# AGENTS.md project rules for HSN Kit
 
 This file is the canonical instruction source for every coding agent in this repository.
 Tool-specific files contain only integration-specific routing.
@@ -18,8 +18,8 @@ Tool-specific files contain only integration-specific routing.
 
 ## Code organization
 
-- Production Python lives under `src/agent_py/`; tests mirror it under `tests/`.
-- `src/agent_py/cli.py` owns command parsing. Domain behavior belongs in focused modules, not in
+- Production Python lives under `src/hsn_kit/`; tests mirror it under `tests/`.
+- `src/hsn_kit/cli.py` owns command parsing. Domain behavior belongs in focused modules, not in
   CLI handlers or top-level shell scripts.
 - Prefer cohesive modules and functions with small interfaces. Reuse existing code and avoid
   parallel implementations of one rule.
@@ -37,6 +37,27 @@ Tool-specific files contain only integration-specific routing.
   `make gitct` and `make agent`. They are general tooling with plain names and no tests. Agents do
   not run them; they commit and push only when asked.
 
+## HSN Kit boundaries
+
+- Keep engineering materials, interfaces and reports in English. Use synthetic fixtures under
+  `tests/fixtures/`. Keep original source bytes and all restricted inputs outside Git.
+- Introduce paths only in their owning tasks. Version exchange schemas in `contracts/` and Python
+  validation in `src/hsn_kit/contracts/`. CLI, HTTP and scheduler adapters call application
+  services. Services use domain rules and storage or runner interfaces. Domain code must stay
+  independent of transports, databases, web clients and external engines.
+- Put PostgreSQL persistence in `src/hsn_kit/db/` with Alembic changes in `migrations/`. The worker
+  owns conditional publication. Isolate Orekit, Brahe and Hypatia under `runners/` behind versioned
+  files. The `web/` client consumes generated OpenAPI types and reads result slices. Keep
+  calculations with their data owners. Mirror Python behavior under `tests/` and keep native and
+  browser tests with their toolchains.
+- Local builds and checks use Make. Keep tests offline and preserve reproducible evidence under
+  `DATA_DIR`. Record commands, outcomes, skips, scope and independent verdicts. Require real pinned
+  executions for engine claims. Keep simulation, replay and physical evidence distinct.
+- Obtain separate approval before external or live actions, spending, partner contact, publication,
+  equipment use or handling restricted data. Custodians decide permission scope. Engineering
+  reviewers fix fixture and host limits before scoring. Only the owner can approve scope, the
+  reviewed plan and release. Passing a check grants no external authority.
+
 ## Tests and quality
 
 - Add or update tests with every behavior change. A bug fix includes a failing regression case.
@@ -48,9 +69,10 @@ Tool-specific files contain only integration-specific routing.
 - During editing, run the smallest check for the failure. Finish with `make ci-task` and every named
   acceptance gate. Include the regression and the smallest real transaction or recovery check for
   changes that can corrupt data, even if the selector misses it. Widen uncertain impact.
-- Run `make ci-full` before merging shared storage, format or privilege changes, and before depending
-  on an unfinished group. Run `make ci-release` at group audits and before a release, and nowhere else.
-  Both reuse a recorded group pass only for identical tested inputs. Task counts do not schedule tests.
+- Before a release the repository and its data need not be correct after every task. The group audit
+  finds what the task checks miss. `make ci-release` runs there and before a release, and nowhere else.
+  It includes `make ci-full`, which a task runs only when it names that gate. Both reuse a recorded
+  group pass only for identical tested inputs.
 - Keep one direct check per meaningful failure. Add another level only for a distinct risk.
   Before removing coverage, name the surviving assertion and show it catches the defect.
 - Run changed heavy tests separately when the task selection did not run them. Use
@@ -71,8 +93,7 @@ Tool-specific files contain only integration-specific routing.
 ## Start work
 
 - Inspect `git status --short` and read the relevant specification, current docs, and tests.
-- For the starter tasks follow the [project start guide](docs/guide/project-start.md). Get owner
-  approval of the spec before customization and of the reviewed plan before product work.
+- The [approved design](docs/design/spec.md#architecture) sets product boundaries.
 - For a named plan task, run `make plan-task TASK=<id>` first. It prints the task with the plan
   rules, dependencies and specification section, so do not read the whole plan or specification.
   Check its dependencies and acceptance gates and open a numbered
@@ -88,12 +109,13 @@ Tool-specific files contain only integration-specific routing.
 ## Finish work
 
 - Review the diff against the requested scope and check the normal entry point and failure paths.
-- Before accepting a plan task that changes code, start the independent
-  [task review](docs/guide/task-review.md) in a fresh subagent. This is a standing request from the
-  project owner; do not ask again. Fix confirmed findings before the task leaves the plan.
+- Do not start a review agent for an ordinary task: check the failure cases and gates yourself. A group
+  audit starts one [independent group review](docs/guide/task-review.md) of the whole group in a fresh
+  subagent. This is a standing request from the project owner; do not ask again. Fix confirmed findings
+  before the audit leaves the plan.
 - Update the narrowest [current-state page](docs/impl/current.md) for changes to available behavior.
-  Keep verification methods and durable findings there. Tooling and checks that come with the
-  template are described in the [development guide](docs/guide/development.md).
+  Keep verification methods and durable findings there. Shared tooling and checks are described in
+  the [development guide](docs/guide/development.md).
 - For planned work, preserve the original task and capture acceptance evidence in its
   [task record](docs/impl/records/README.md). Remove accepted tasks from the
   [forward plan](docs/impl/plan.md), update dependent tasks and registry status as needed, and report
