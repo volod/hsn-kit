@@ -12,3 +12,9 @@ The registry order is the implementation line followed by the
 build failure.
 
 Current behavior is indexed by [current implementation](../impl/current.md).
+
+## Orbit reference vectors
+
+The [Vallado reference cases](https://celestrak.org/publications/AIAA/2006-6753/) supply the
+independent propagation checks for [C02](spec.md#c02---primary-orbital-calculations). The
+publication host does not determine the acquisition adapter or the operator under test.

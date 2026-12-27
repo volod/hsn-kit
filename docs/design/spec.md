@@ -2,10 +2,12 @@
 
 **Hybrid Space Network Kit** for Satellite IoT infrastructure, simulation and experimental evidence
 
-**Approved specification, revision 10.** The owner approved the first-release boundary,
-architecture, C01-C15, F1-F5, acceptance criteria and exclusions. See the
+**Approved baseline, revision 10.** The owner approved the first-release boundary, architecture,
+C01-C15, F1-F5, acceptance criteria and exclusions. See the
 [approval record](../impl/records/0001-project-identity-create-or-audit-spec.md#acceptance-evidence).
-No product capability has shipped.
+The [internal engineering extension](#c16---engineering-qualification-and-production-readiness) is a
+draft for review. It covers qualification and pilot production across changing partners. No product
+capability has shipped.
 
 [Release boundary](#proposed-first-release) | [Reference experiments](#reference-experiments) |
 [Capability examples](#candidate-capabilities) | [Decisions](#decisions-for-owner-review) |
@@ -27,6 +29,11 @@ The analyst must be able to change one assumption, rerun the same workload and e
 difference. An engineer must be able to reproduce the result offline. A partner must be able to
 supply a data or equipment adapter and check it against public examples without disclosing a
 proprietary network.
+
+Engineering teams also need to compare a candidate terminal or module with its reference build. They
+need to isolate a regression, reuse valid evidence and decide what to retest before scaling
+production. When a partner changes, show which checks and units are affected without rewriting the
+test methodology.
 
 ### Owner walkthrough
 
@@ -53,6 +60,8 @@ proprietary network.
 | Owner's Satellite IoT objective | Size infrastructure against useful delivery and support four separate demonstration programmes. | C10-C14 |
 | Owner's open ecosystem and English development rules | Interoperable contracts, partner participation and English engineering materials. | C15 and all interfaces |
 | Prior design, `Constellation_Lab_Architecture.md`, 2026-12-26 | Source of C01-C14, the workstation architecture, examples and proposed staging. Its relevant decisions are restated here. No external file is needed to interpret them. | Release boundary and review decisions |
+| Owner's internal engineering direction | Reusable qualification workflow for mobility, local assembly, stability in motion and precision modules. Partner identities belong in configuration. | C16, separate review |
+| Owner's sequencing decision | Establish the scientific results first. Programme measurements can arrive later without delaying model verification. | [Scientific foundation](#scientific-foundation), F1-F5 and C16 |
 | Repository policy and tooling | Govern development, review and task transitions. They establish the current implementation baseline. | Project identity and Capability Registry |
 
 An explicit owner requirement takes precedence over an example or tool default. The repository name
@@ -94,9 +103,9 @@ simulation.
 | Programme completion | Actual multi-ISL flight, operator-approved switching, a shared receiver and estimator bench, and a live monitoring product delivered to a user. | The four physical acceptance conditions in C11-C14. |
 
 The initial release includes supported LEO, MEO and GEO orbit cases. Its packet profile is limited
-to a tested synthetic LEO topology. A useful catalogue comparison can use Starlink and OneWeb
-snapshots with permission. Each system retains its own membership and constraints. No commercial
-route, shared gateway or cross-operator inter-satellite link (ISL) is inferred.
+to a tested synthetic LEO topology. Compare authorised snapshots of two independently identified
+constellations. Each system retains its own membership and constraints. No commercial route, shared
+gateway or cross-operator inter-satellite link (ISL) is inferred.
 
 For the first decision, quantify additional timely observations and their distribution by device and
 site. Withhold an economic recommendation without incremental equipment and operating costs, a
@@ -107,6 +116,29 @@ Limit P1-P4 software acceptance to the named examples and counterexamples, inclu
 environmental lookup and receipt registration. Defer other monitoring profiles, live integrations
 and general estimator development. Each report identifies its missing physical evidence. Prove the
 three runners and the observation ledger before adding presentation features.
+
+### Scientific foundation
+
+**Owner decision on sequencing (Option A).** Keep the existing release order. A planner should be
+able to identify which assumption changes a design decision before a terminal, test route or
+production lot is available. Use that result to tell the test team what to measure first. The
+qualification pilot follows the scientific work.
+
+| Question | Evidence required before proceeding | What remains open |
+| --- | --- | --- |
+| Do the calculations agree with independent expectations? | Freeze reference vectors, analytical examples, units, tolerances and expected failures before inspecting outputs. Check the orbital cases against published vectors and compare matched events across the two orbit engines. | Agreement between implementations cannot establish field accuracy. |
+| Does a change propagate through the simulated system? | Run all three pinned engines. Reconstruct F4 from actual traces for the intact and cut native paths, loaded link, intact trajectory replay and shifted contact. Require the predicted failure in each negative control. | The loaded run checks one queue. It does not validate the full population sweep. |
+| Which assumption changes the decision? | Check the F1 switching times, F2 workload, independent F3 receipt log and F5 policy outcomes against their frozen expectations. Identify the limiting device and the tested switch delays that change its verdict. Preserve inputs and residuals for independent replay. | The service model needs comparison with authorised observations and the programme must set its own thresholds before field use. |
+
+The sizing audit checks this evidence with programme measurement files absent. Stop the affected
+scientific claim on an unexplained discrepancy beyond tolerance, a missing required trace or a
+control that fails to detect its injected error. Preserve the failed run. Revising a model or limit
+requires a new version and another comparison.
+
+Delayed bench, field, flight or production data block only the claims that require them. Keep
+working from the frozen cases. The independent reference data, actual engine runs, reviewer
+decisions, host measurements and authorised catalogue checks remain mandatory at their respective
+gates. A simulation cannot fill a gap in a measured record.
 
 ### Exclusions and alternatives
 
@@ -532,7 +564,7 @@ leap-second data. Record mask, refraction, root tolerance and maximum event-chec
 open passes at both boundaries. Repeat with a finer search interval to test missed short passes.
 
 - **Pass.** The orbit reviewer runs one near-Earth and one deep-space
-  [Vallado reference case](https://celestrak.org/publications/AIAA/2006-6753/) at their published
+  [Vallado reference case](README.md#orbit-reference-vectors) at their published
   valid epochs. Verify one medium Earth orbit (MEO) and one geostationary (GEO) example when
   claiming those profiles. Proposed maximum native errors are 10 m and 0.01 m/s. A non-grazing
   midnight pass stays one interval under refinement.
@@ -582,18 +614,18 @@ policies. Accept versioned JSON or YAML scenarios, GP CSV or JSON, supported OMM
 TLE and site CSV. Reject an unsupported theory or ambiguous unit with file and field details.
 GeoJSON region evaluation belongs to C07.
 
-- Treat [SkyLinker](https://satcom.catalog.skylinker.io/) as a curated system reference with dated
-  facts and source URLs. An authorised export may supply metadata. Depend on no undocumented API,
-  page scraping or redistribution right.
-- Start scheduled acquisition with
-  [CelesTrak GP formats](https://celestrak.org/NORAD/documentation/gp-data-formats.php). Request a
-  selected group as compressed CSV when available. Apply the
-  [usage policy](https://celestrak.org/usage-policy.php) centrally. Download once per needed update,
-  at least two hours apart, across clients and restarts. Disable automatic redirects. On any non-200
-  response including 301 suspend provider polling until recorded human review. Record any
-  provider-defined defaults restored during parsing.
-- Consider [Space-Track](https://www.space-track.org/documentation) history and operator ephemerides
-  in later authorised adapters. Store credentials outside run artifacts.
+- Treat a curated catalogue as a dated reference with source URLs. An authorised export may supply
+  metadata. Depend on no undocumented API, page scraping or redistribution right.
+- Configure one authorised GP feed for the first release. Pin the adapter, format definitions,
+  endpoint, policy version and review date in a source profile. Request a selected group as
+  compressed CSV when available. Apply the stricter of the profile cadence and a two-hour minimum
+  across clients and restarts. Download once per needed update. Disable automatic redirects. On any
+  non-200 response including 301 suspend provider polling until recorded human review. Record any
+  provider-defined defaults restored during parsing. Block acquisition if rights or policy are
+  unknown.
+- A replacement source needs its own reviewed profile. Do not reset an existing provider's
+  suspension or request history by renaming it or changing endpoints. Defer historical archives and
+  operator ephemerides to later authorised adapters. Store credentials outside run artifacts.
 
 Show new, changed, missing, stale, rejected and conflicting records. Promote a validated snapshot
 manually or under a saved clean-import policy. Require an explicit rebase of existing drafts.
@@ -745,6 +777,13 @@ withhold a service capacity estimate.
 - **Fail.** Counting only devices that transmitted, sizing by average bit rate alone or discarding a
   lost queue item violates the contract. Flag the inconsistent result and retain its event trace.
 
+**Measurement priority.** In the F5 comparison, report the change from 20 s to 21 s alongside the
+aggregate and device verdicts. The aggregate still passes at 21 s while device 100 falls from 12/12
+to 8/12. This makes service interruption during a burst a priority for later measurement. Specify
+the interval from loss of usable service to resumed service, the offered load, switch direction and
+timing uncertainty needed to compare it with the model. Radio readiness alone cannot establish this
+interval. The example sets no hardware limit.
+
 ### C11 - Hybrid LEO network
 
 `orbital-relay-evidence` supports programme P1. The test engineer joins source, orbital gateway,
@@ -889,6 +928,196 @@ Distribute only materials cleared for release. Track provenance and licences sep
 schemas, fixtures and software components, including Hypatia dependencies. A partner can share a
 conformance report while retaining restricted measurements locally.
 
+### C16 - Engineering qualification and production readiness
+
+`engineering-qualification` helps an engineer answer three questions before reserving a test rig,
+repeating a journey or reviewing a pilot lot. What changed since the reference build? Which checks
+must run again? Which units and claims still lack evidence? A programme manager can open a result
+and trace each recommendation to a requirement, a configuration difference and a test record.
+
+The four profiles below are reusable across programmes. A programme can use several profiles, and a
+profile can serve several programmes. Keep programme membership separate from P1-P4, which remain
+the original demonstration cases. C16 is a separately reviewed extension. It adds no prerequisite to
+the approved first software release.
+
+#### Configuration and evidence
+
+Use the existing [revision and run model](#scenario-and-run-contract),
+[evidence rules](#evidence-contracts) and [adapter checks](#c15---open-adapter-conformance). An
+engineer imports permitted files through the CLI or API, selects reference and candidate revisions
+and requests a comparison. Both entry points return the same report. A second engineer can replay
+the evaluation offline from a permitted bundle.
+
+| Versioned input or output | Owner and minimum contents |
+| --- | --- |
+| Build record | Configuration engineer records product revision, hardware and firmware, component and supplier revisions, bill of materials, process, site, calibration, host interface and applicable service profiles. Map pseudonymous unit IDs to as-built revisions and lots, including dated substitutions and rework. |
+| Test plan | Test lead freezes hypothesis, requirement IDs, dependency map, changed factors, controlled variables, repetitions, acceptance limits with units and direction, uncertainty rule, required evidence class, reference instruments and missing-data policy before scoring. |
+| Trial records | Test engineer binds each attempt to a unit, build, procedure, fixture revision, instrument calibration validity, environment, time base, input hashes and raw trace references. Preserve failures, interruptions and later retests separately. |
+| Qualification report | Evaluator writes versioned JSON and a per-check CSV under the run manifest. Include both builds, affected units and lots, cause paths, paired counts, exclusions, values, deltas, limits, evidence class, verdict, missing evidence, proposed retests and links to every source attempt. |
+| Disposition | Authorised engineering or quality lead records the exact report digest, role, decision, rationale, scope and expiry or review trigger. A correction supersedes a decision without changing its historical record. |
+
+Identify partners, service networks, equipment and hosts by opaque IDs and immutable profile
+revisions. Keep names and private mappings in access-controlled configuration. Bind interfaces,
+capabilities, operating limits and current rights to each profile. Renaming a display label
+preserves identity. Replacing a partner or interface creates a new binding even if the label stays
+the same. Never inherit credentials, data permissions, interoperability decisions or physical
+acceptance. Recheck access on replay and export. If a reference is no longer permitted, report
+unavailable evidence and retain only allowed provenance.
+
+#### Selecting retests after a change
+
+1. Compare the two resolved configurations, including supplier, firmware, calibration, process and
+   test definition. Match trials by the frozen controls. Separate unmatched trials and list
+   confounders. A changed route and changed firmware together cannot establish a firmware effect.
+2. Follow each change through components, subassemblies, interfaces and requirements to dependent
+   checks. Intersect with as-built records to list affected units and lots. Include transitive
+   dependencies and show the path. Merge duplicate retests while preserving each reason. A narrower
+   selection requires a complete reviewed map.
+3. Classify each check as `retest`, `review` or `reuse-candidate`. A known dependency requires a
+   retest. Missing lineage, a cycle, an unclassified change, incompatible controls or expired
+   evidence requires review across the uncertain scope. Preserve known retests even if another path
+   is uncertain. Only unchanged checks with valid, in-scope evidence may be proposed for reuse. The
+   responsible reviewer must explicitly accept reuse.
+4. Score each applicable requirement against its frozen rule. Keep absolute limits and relative
+   regression limits separate. Missing required observations or uncertainty spanning the limit
+   cannot yield a pass. Require all mandatory checks to pass for a positive recommendation. Any
+   failure blocks it. Otherwise unresolved items leave the recommendation open. Changing limits
+   creates a new evaluation and preserves the earlier result.
+5. Show the engineer what to collect next. Attach a corrective action and a new attempt to the
+   original failure. Preserve first-pass statistics. Reimporting the same event has no effect.
+   Reject conflicting IDs and incomplete imports before publication. A later field incident reopens
+   the affected scope for review without silently reversing a prior decision.
+
+**Change-impact control.** In one synthetic lot, units 01 and 02 retain component X. Units 03 and 04
+substitute Y on a board. The board's thermal requirement depends on that component. The enclosure
+inspection is independent and has current evidence. Require one thermal retest definition covering
+03 and 04, with the component-to-board path and lot ID. Propose the enclosure check for reuse only.
+Remove the board mapping and require review of the unresolved scope. A report clearing the lot or
+omitting affected units fails. Repeat with an unchanged label and a replacement partner. Require new
+authority and review of all affected interface claims.
+
+#### Profile A - Mobile multi-constellation terminal
+
+Start with two independently configured low Earth orbit (LEO) constellations. Use
+[C04](#c04---terminal-switching) and [C12](#c12---multi-constellation-access) on a versioned journey
+with time, position, velocity, attitude, obstruction mask, mounting, radio configuration and offered
+traffic. Compare each service alone and both transition directions under matched conditions.
+Distinguish satellite handover, provider switch and loss of eligibility. Measure request-to-ready,
+first confirmed payload, interruption, goodput, loss, duplicates and failed acquisitions by route
+segment and direction. Report simultaneous radio readiness separately.
+
+**Control.** With the C12 synthetic four-second payload limit, require a three-second forward pass
+and a five-second reverse failure. The combined claim fails even if the pooled mean equals the
+limit. A missing reverse trial cannot certify both directions. A replay grants no approval for
+operation on a network.
+
+#### Profile B - Local production of an existing GEO terminal
+
+For joint production of a geostationary (GEO) terminal, compare the authorised reference design and
+a locally assembled variant against the same test specification. Record transferred and locally
+sourced parts, tooling, assembly steps, calibration and test station revisions. Compare a shared
+reference unit across stations before attributing differences to builds. Require a signed comparison
+rule for each critical characteristic. A station outside tolerance puts its affected results under
+review. Keep partner drawings and raw measurements within their permitted scope. Give each partner a
+separate view of the approved characteristics, deviations and sign-offs. Withhold restricted
+drawings and identify any equivalence claim that cannot be verified from the shared evidence.
+
+For a frozen pilot cohort, report first-pass yield as distinct units passing all mandatory checks on
+their first attempt divided by all units entering test. Report final accepted fraction separately at
+a fixed cutoff. Count pending, failed, reworked and scrapped units explicitly. Show sample size,
+defect categories, cycle time per station and repeat-test load. A missing first attempt blocks a
+definitive yield claim. Zero entrants give no percentage. Compare measured station throughput with a
+declared target and shift duration before recommending a larger lot.
+
+**Control.** Ten entrants with eight first passes, one successful rework and one scrap give 80%
+first-pass yield and 90% final acceptance. Reimporting the rework changes neither figure. At a
+synthetic 85% first-pass minimum the lot misses the target. A final count of nine cannot erase the
+shortfall.
+
+#### Profile C - Stability of a moving terminal
+
+Hold one LEO service profile fixed to isolate changes in firmware, antenna mounting or tracking
+configuration. Replay the same journey against both builds. Align time-stamped motion, pointing
+error when available, link state, handovers, restarts and application receipts. Stratify by speed,
+turns, obstruction and handovers. Separate observed associations from demonstrated causes. The test
+lead defines outage start, stable recovery, observation gaps and segment boundaries before
+collection.
+
+Report confirmed outage count per observed hour, longest interruption, recovery distribution, loss
+and availability bounds. Unknown intervals remain visible in the requested duration. Right-censor an
+interruption without confirmed recovery. Never classify a logging gap as healthy service. Divide
+known service time by requested duration for the lower bound and add unknown time to the numerator
+for the upper bound. Count overlapping outages once. With no observed time, report no outage rate.
+
+**Control.** In a fully observed 600 s replay, two separate four-second outages become one
+six-second outage. Availability improves from 592/600 to 594/600, yet the candidate fails a
+synthetic five-second maximum interruption. Remove recovery evidence and require a censored
+duration. A known lower bound above the maximum still fails.
+
+#### Profile D - Affordable timing and positioning module
+
+Extend [C13](#c13---shared-positioning-navigation-and-timing) to two replaceable host interface
+profiles representing two existing terminal families. Freeze connector and protocol revision,
+electrical limits, time and position formats, latency budget and invalid-data signalling. Record the
+module, oscillator, firmware, calibration and host revisions. Test startup, loss of the normal
+synchronisation input, holdover, reacquisition and stale or invalid output on each host. Keep an
+independent calibrated reference running during holdover.
+
+Report signed time offset, maximum absolute time error, drift over the declared interval, position
+error, time to valid output, recovery time and power by mode and temperature band. Reuse profile B
+for pilot yield and rework. Report cost per accepted unit from the same cohort's declared material,
+assembly, calibration, test, rework and scrap costs without double counting. Freeze currency,
+quantity, cost basis and ceiling. Missing costs or zero accepted units leave the affordability claim
+open. A lower cost cannot compensate for a failed accuracy or interface check.
+
+**Control.** Use the C13 signed offset and position controls on both hosts. During a synthetic 60 s
+holdover, peaks of 80 ns and 120 ns against a 100 ns ceiling pass only the first host. Removing
+independent clock truth makes timing indeterminate while preserving independent position evidence. A
+complete cohort cost of 900 cost units for nine accepted modules gives 100 per accepted unit.
+Dividing by ten entrants would understate the cost. Replacing the second host requires its own
+integration verdict.
+
+#### When measurements arrive
+
+For a prediction that needs physical validation, record the prediction, model and build revisions,
+applicable conditions, observable, units, reference instrument, uncertainty rule and comparison
+tolerance in the test plan. Freeze these details before inspecting observations. Identify who can
+supply the missing evidence. Keep the model result available while the physical check is `not_run`.
+If observations are incomplete, report exactly which comparison remains indeterminate.
+
+When permitted measurements arrive, verify provenance, current rights, calibration, clock alignment
+and matching conditions. Create a linked evaluation with its own input digest. Show predicted and
+observed values, signed residual (observed minus predicted), uncertainty and separate verdicts for
+model agreement and the product requirement. A missing prediction leaves model agreement untested
+without suppressing a valid product measurement. A mismatch triggers review of the affected
+assumptions and dependent recommendations. Preserve the original prediction. If the team fits a
+revised model to those observations, test it on independent held-out trials before claiming
+agreement.
+
+**Offline control.** Use invented records throughout. For profile D, freeze the first host's 80 ns
+prediction, a 10 ns absolute agreement tolerance and the 100 ns product ceiling, with zero fixture
+uncertainty. Withhold the trace, then supply a synthetic replay with a 95 ns peak under the same
+conditions. The +15 ns residual fails agreement even though 95 ns passes the example ceiling. A
+trace from a different host cannot resolve this comparison. Replaying any of these fixtures leaves
+physical acceptance open.
+
+#### Evaluation and limits
+
+The software audit uses synthetic data for all four profiles. The pilot measures the reviewers' work
+on these cases and requires no programme hardware logs. A second reviewer must reproduce the exact
+retest set, every negative control and report totals offline without manually joining files. Measure
+elapsed review time, manual joins and missed mandatory checks against a manually prepared reference
+on the same cases. Claim faster execution only when repeat review takes less time with zero missed
+checks. Retain discrepancies and the baseline when it does not.
+
+For real use, the responsible programme and quality leads must supply approved test methods, sample
+sizes, limits, calibration evidence and scope for each stage. Synthetic examples set no product
+limit. Separate simulation, replay, bench, field and production records. Preserve the existing four
+claim classes for their defined uses. Record terrestrial field and factory observations as
+separately versioned measurement records with provenance, never as flight evidence. An unsupported
+evidence type blocks the affected claim. No automated factory control, procurement, lot release,
+certification or live equipment access is authorised.
+
 ## Evaluation and owner decisions
 
 ### First release acceptance
@@ -941,8 +1170,8 @@ permissions remain open until their respective evaluations.
   [OMM support](https://docs.brahe.space/latest/learn/ccsds/omm.html) and
   [access constraints](https://docs.brahe.space/latest/learn/access_computation/constraints.html)
   describe the comparison interfaces.
-- C02, C05 and C09 link the reference vectors, acquisition rules and native simulator formats.
-  Retain exact versions and retrieval dates with each run.
+- C02 and C09 link the reference vectors and native simulator formats. C05 records acquisition rules
+  in each source profile. Retain exact versions and retrieval dates with each run.
 
 ## Reproducible environment
 
@@ -999,10 +1228,10 @@ specific reopening condition.
 ## Capability Registry
 
 The three shipped rows describe development tools. The remaining rows cover shared contracts,
-first-release capabilities and their combined verification. The [forward plan](../impl/plan.md)
-follows this order within each lane. Each planned row needs its own evidence and independent audit.
-Regional estimates (C07) and physical programme milestones remain outside the initial software
-release.
+first-release capabilities, their combined verification and the separate C16 extension. The
+[forward plan](../impl/plan.md) follows this order within each lane. Each planned row needs its own
+evidence and independent audit. Regional estimates (C07) and physical programme milestones remain
+outside the initial software release.
 
 | # | Capability | Status | How it is evaluated | Implementation |
 | --- | --- | --- | --- | --- |
@@ -1028,6 +1257,7 @@ release.
 | 20 | `shared-pnt` | planned | P3 preserves -20 ns and 5 m for two consumers. Missing clock truth invalidates timing alone | - |
 | 21 | `adapter-conformance` | planned | Independent F3 reader agrees offline, P1-P4 reject unknown majors and P1/P3 bundles enforce scope | - |
 | 22 | `release-verification` | planned | A second planner locates 40 F5 misses offline. Authorised replay, performance and the full release matrix pass | - |
+| 23 | `engineering-qualification` | planned | Resolve affected units and retests, reject stale approvals, reproduce four positive and negative profiles offline and preserve first-pass yield | - |
 
 ## Extending This Specification
 
@@ -1056,3 +1286,6 @@ work, available behaviour and unresolved evidence from repository files alone.
 HSN Kit succeeds for a planner when a second reviewer can replay the same observation stream,
 explain a changed delivery result, identify a resource limit and trace an individual product back to
 the source. Each physical programme succeeds only when its own evidence conditions are satisfied.
+
+For C16, an engineer must be able to trace a build change to specific units and mandatory retests,
+distinguish proposed reuse from approval and reproduce the decision after a partner replacement.

@@ -12,6 +12,12 @@ service, heavy and adapter tests a task needs in the
 inputs, expected results, host limits and permissions. Keep negative evidence. A skipped check
 cannot certify a claim.
 
+Follow the [scientific foundation](../design/spec.md#scientific-foundation) sequence. Use frozen
+reference and synthetic cases through `audit-sizing`. Use the results to prioritise later
+measurements. Keep C16 after the scientific work in registry order. Its pilot uses synthetic cases
+and does not gate the first release. Approval, source acquisition, engine and host checks remain
+required even when field trials are delayed.
+
 ## Agent Implementation Tasks
 
 ### Scenario contracts -- `scenario-contracts`
@@ -77,7 +83,8 @@ cannot certify a claim.
   P50/P95/P99 method.
 - Acceptance gates: Only pass satisfies a comparison. Replayed flight data stay replayed.
   Calibration, offset, drift and uncertainty crossing a deadline give indeterminate timing even with
-  a measured round trip.
+  a measured round trip. Pair a passing simulation with an unperformed physical check. Require
+  separate verdicts and keep the latter `not_run` with its missing input named.
 - Documentation target: `docs/impl/current/contracts.md`.
 
 #### audit-contracts-spec
@@ -849,10 +856,12 @@ cannot certify a claim.
 - Data and artifact paths: `src/hsn_kit/sizing/`, `tests/fixtures/f5/`, `tests/sizing/`.
 - Execution path: Run A, B, 5 s and 30 s with identical 1200 F2 keys and one 640 bit/s server. Join
   misses to bursts, deadlines, sites and causes. Report gains without investment advice absent
-  costs, period and valuation.
+  costs, period and valuation. Identify the interruption interval, traffic, direction and
+  uncertainty to capture later for the C10 boundary comparison.
 - Acceptance gates: Require 900, 700, 1200 and 1160 timely and only the 5 s combined pass. Locate
   four ten-item losses. At 20, 21, 23 and 24 s require 1200, 1196, 1188 and 1184. Verify device 100
-  at 8/12 for 21 s and devices 98-100 at 8/12 for 23 s.
+  at 8/12 for 21 s and devices 98-100 at 8/12 for 23 s. Explain why 20 s passes and 21 s fails
+  despite passing the aggregate target. Reject readiness alone as evidence of resumed service.
 - Documentation target: `docs/impl/current/sizing.md`.
 
 #### audit-sizing
@@ -868,9 +877,14 @@ cannot certify a claim.
 - Data and artifact paths: Group diff, fixtures, tests, records and `docs/impl/current/sizing.md`.
 - Execution path: Trace each requirement to a check and an observed result. Reconcile F2 and F5 to
   the ledger and verify the prospective C10 prediction against loaded native F4 and its negative
-  control. Inspect code paths, recovery, shared rules and tests for misleading passes.
+  control. Check the [scientific foundation](../design/spec.md#scientific-foundation) without
+  programme measurements. Trace the upstream F1 and F3 controls, independent orbit checks and five
+  F4 runs to their audited manifests. Inspect code paths, recovery, shared rules and tests for
+  misleading passes.
 - Acceptance gates: Run `make ci-release` on the audited content. Require separate passing spec and
-  quality verdicts, reproductions and verified fixes.
+  quality verdicts, reproductions and verified fixes. Block acceptance on missing engine evidence,
+  unexplained out-of-tolerance differences or a missed negative control. Confirm that field capacity
+  remains unverified.
 - Documentation target: Record both verdicts, index the verified page under
   [Areas](current.md#areas) and update `docs/impl/current/sizing.md`.
 
@@ -900,7 +914,7 @@ cannot certify a claim.
 - Requires: `stage-scenarios`
 - Dependencies: none.
 - User-visible outcome: Users can import the other approved encodings with provenance.
-- Scope boundary: Supported OMM XML and KVN, legacy TLE and curated SkyLinker references. No scraping.
+- Scope boundary: Supported OMM XML and KVN, legacy TLE and curated catalogue references. No scraping.
 - Data and artifact paths: `src/hsn_kit/inputs/`, `tests/fixtures/catalogue/`.
 - Execution path: Map fixtures to shared preview. Keep dated facts and URLs, enforce export rights,
   bound parsing and restrict legacy decoding to TLE.
@@ -914,7 +928,7 @@ cannot certify a claim.
 - Agent status: RUN NEEDED
 - Requires: `stage-scenarios`
 - Dependencies: Recorded responses and disposable database.
-- User-visible outcome: Operators can schedule controlled CelesTrak group refreshes.
+- User-visible outcome: Operators can schedule controlled GP group refreshes.
 - Scope boundary: One due-refresh command, recorded responses and central durable lease. Defer live acquisition.
 - Data and artifact paths: `src/hsn_kit/inputs/`, `migrations/`, `tests/integration/`.
 - Execution path: Request compressed CSV when available without redirects. Race clients across
@@ -922,7 +936,8 @@ cannot certify a claim.
   credentials in acquisition only.
 - Acceptance gates: Run `make test-integration`. Fetch once when needed and at least two hours apart
   even on retry. Suspend on every non-200 including 301 and 403, malformed input or empty group.
-  Browser and restart cannot bypass suspension. Clean refresh preserves offline replay.
+  Browser, restart, label or endpoint changes cannot bypass suspension or the stricter source
+  cadence. Block unknown rights and policies. Clean refresh preserves offline replay.
 - Documentation target: `docs/impl/current/inputs.md`.
 
 #### edit-scenario
@@ -1315,6 +1330,190 @@ cannot certify a claim.
   weakened requirement.
 - Documentation target: `docs/impl/current/release.md`.
 
+### Engineering qualification -- `engineering-qualification`
+
+#### define-qualification
+
+- Serves: `engineering-qualification` -- [C16](../design/spec.md#configuration-and-evidence)
+- Agent status: CLEAR
+- Requires: `audit-contracts`
+- Dependencies: none.
+- User-visible outcome: Engineers can freeze comparable builds and a test plan independently of
+  partner names.
+- Scope boundary: Definitions, validation and synthetic records only. Defer selection and reports.
+- Data and artifact paths: `contracts/qualification/`, `src/hsn_kit/contracts/`, `tests/fixtures/qualification/`.
+- Execution path: Declare immutable build, service, host, station, instrument, trial, report and
+  disposition records. Include effective unit and lot history, controlled variables, evidence
+  context, rights and dependency edges. For model checks, bind the prediction, observable,
+  comparison rule and evidence owner before inspecting observations. Link later observations and
+  distinguish fitting trials from independent checks.
+- Acceptance gates: Round-trip two revisions. Distinguish renamed labels from replacements. Reject
+  conflicting IDs, unknown major versions and unstated units. Require new evaluation on changed
+  limits. Preserve failed attempts. An absent measurement leaves the prediction reproducible. Reject
+  a fitting trial offered as independent validation.
+- Documentation target: Schema and migration examples in `docs/impl/current/qualification.md`.
+
+#### select-retests
+
+- Serves: `engineering-qualification` -- [C16 impact](../design/spec.md#selecting-retests-after-a-change)
+- Agent status: CLEAR
+- Requires: `define-qualification`
+- Dependencies: none.
+- User-visible outcome: A test lead can explain every affected unit and check before booking another
+  trial.
+- Scope boundary: Dependency traversal and applicability only. No automatic approval.
+- Data and artifact paths: `src/hsn_kit/qualification/`, `tests/qualification/`.
+- Execution path: Resolve as-built history at cutoff, compare revisions and propagate direct and
+  transitive changes. Keep all reason paths, deduplicate retests and identify unmatched controls and
+  missing evidence.
+- Acceptance gates: For the C16 component substitution select only 03 and 04 for thermal retest.
+  Require review on a broken map, cycle or expired evidence. Retain known retests. A replacement
+  cannot inherit eligibility under an unchanged label.
+- Documentation target: Selection rules in `docs/impl/current/qualification.md`.
+
+#### qualify-switching
+
+- Serves: `engineering-qualification` -- [C16 mobile switching](../design/spec.md#profile-a---mobile-multi-constellation-terminal)
+- Agent status: CLEAR
+- Requires: `define-qualification`, `audit-providers`
+- Dependencies: none.
+- User-visible outcome: A mobility engineer can isolate a directional interruption on a matched journey.
+- Scope boundary: Profile A replay. No radio control or operator qualification.
+- Data and artifact paths: `src/hsn_kit/qualification/`, `tests/fixtures/qualification/mobility/`.
+- Execution path: Reuse C04 and C12 events. Align route, attitude, obstructions, mounting and
+  traffic across both individual services and transitions. Report per-segment loss, gaps, readiness,
+  payload timing and goodput.
+- Acceptance gates: Three seconds passes and five fails under a four-second limit. A pooled mean or
+  a missing reverse case cannot pass. Preserve satellite handovers separately.
+- Documentation target: Matched journey checks in `docs/impl/current/qualification.md`.
+
+#### qualify-local-build
+
+- Serves: `engineering-qualification` -- [C16 local assembly](../design/spec.md#profile-b---local-production-of-an-existing-geo-terminal)
+- Agent status: CLEAR
+- Requires: `define-qualification`
+- Dependencies: none.
+- User-visible outcome: A quality lead can compare local assembly with a reference and identify a
+  limiting station.
+- Scope boundary: Profile B offline production evidence only. Exclude factory control and live transfers.
+- Data and artifact paths: `src/hsn_kit/qualification/`, `tests/fixtures/qualification/lots/`.
+- Execution path: Compare reference units across stations and critical characteristics. Freeze the
+  cohort, trace substitutions and rework, count first and final outcomes and compare station cycle
+  times and throughput with shift targets.
+- Acceptance gates: Require 80% first-pass yield and 90% final acceptance on the ten-unit case. Fail
+  the 85% first-pass target despite rework. Duplicate attempts have no effect. Exercise calibration
+  drift, missing attempts, pending units and empty lots. Withhold restricted drawings and flag
+  unverifiable equivalence for a summary-only partner.
+- Documentation target: Lot accounting in `docs/impl/current/qualification.md`.
+
+#### qualify-motion
+
+- Serves: `engineering-qualification` -- [C16 stability](../design/spec.md#profile-c---stability-of-a-moving-terminal)
+- Agent status: CLEAR
+- Requires: `define-qualification`
+- Dependencies: none.
+- User-visible outcome: An engineer can detect stability regressions hidden by average availability.
+- Scope boundary: Profile C fixed-service replay only. Exclude causal attribution across
+  uncontrolled trials.
+- Data and artifact paths: `src/hsn_kit/qualification/`, `tests/fixtures/qualification/motion/`.
+- Execution path: Align route, attitude, link and receipt events against a common clock. Segment by
+  motion and visibility. Preserve gaps, censored recoveries, rates and longest known outage.
+- Acceptance gates: Reproduce 592 versus 594 available seconds over 600. Fail the six-second event
+  at a five-second maximum. Check truncated recovery, incomplete logging and a changed route.
+- Documentation target: Outage definitions in `docs/impl/current/qualification.md`.
+
+#### qualify-module
+
+- Serves: `engineering-qualification` -- [C16 module](../design/spec.md#profile-d---affordable-timing-and-positioning-module)
+- Agent status: CLEAR
+- Requires: `qualify-local-build`, `audit-pnt`
+- Dependencies: none.
+- User-visible outcome: Module engineers can compare two hosts and the cost per accepted unit.
+- Scope boundary: Profile D synthetic integration and cohort analysis. No certification.
+- Data and artifact paths: `src/hsn_kit/qualification/`, `tests/fixtures/qualification/module/`.
+- Execution path: Extend C13 checks with host limits, startup, drift, reacquisition, flags and power
+  by mode and temperature. Interrupt the normal synchronisation input while keeping the independent
+  calibrated reference running on both hosts. Use profile B cohort data for cost.
+- Acceptance gates: Require separate 80 ns pass and 120 ns failure at 100 ns. Remove timing truth
+  without losing position evidence. Require 900/9 = 100, withhold cost on empty or incomplete inputs
+  and invalidate a replaced host.
+- Documentation target: Host and cost limits in `docs/impl/current/qualification.md`.
+
+#### report-qualification
+
+- Serves: `engineering-qualification` -- [C16](../design/spec.md#c16---engineering-qualification-and-production-readiness)
+- Agent status: RUN NEEDED
+- Requires: `select-retests`, `audit-adapters`
+- Dependencies: Disposable local service with synthetic rights and fixture checks.
+- User-visible outcome: A reviewer can inspect and replay the evidence behind a retest recommendation.
+- Scope boundary: Shared CLI, API, publication and disposition. Defer combined profile verification.
+- Data and artifact paths: `src/hsn_kit/qualification/`, `tests/integration/`, `$DATA_DIR/qualification/<run-id>/`.
+- Execution path: Reuse versioned import, run store, permissions and publication. Expose JSON and
+  CSV, paired outcomes, negative results, failed attempts and missing stages. Bind reviewer
+  decisions and corrective actions to immutable scope and digest. For
+  [later measurements](../design/spec.md#when-measurements-arrive), match conditions, calibration
+  and time bases before recording a linked evaluation with the signed residual and uncertainty.
+  Score agreement and product limits separately.
+- Acceptance gates: Run `make test-integration`. Check CLI/API parity, duplicate import, crash
+  before commit, late correction, superseded decisions, reopened field incident and expired access.
+  Preserve prior results. Deny unauthorised reuse and export. Flag affected recommendations for
+  review on disagreement. Incomplete observations cannot establish agreement. A product check
+  without a prediction can still report its measured result.
+- Documentation target: Report and replay commands in `docs/impl/current/qualification.md`.
+
+#### verify-qualification
+
+- Serves: `engineering-qualification` -- [C16 evaluation](../design/spec.md#evaluation-and-limits)
+- Agent status: RUN NEEDED
+- Requires: `qualify-switching`, `qualify-motion`, `qualify-module`, `report-qualification`
+- Dependencies: Isolated offline service and synthetic fixtures.
+- User-visible outcome: A second engineer can reproduce all four reports after changing partners.
+- Scope boundary: Cross-profile verification only. Keep actual lot release outside the software.
+- Data and artifact paths: `tests/integration/`, `$DATA_DIR/qualification/<run-id>/`.
+- Execution path: Run `make test-integration` through normal entry points. Reopen permitted bundles
+  with an independent reader. Apply a changed host, firmware and supplier separately and compare the
+  retest lists with frozen expected sets. Withhold the profile D trace, then supply the wrong host
+  and finally the matching synthetic replay.
+- Acceptance gates: Reconcile every positive and negative control, scopes, times and counts with
+  zero missed mandatory checks. Withheld evidence must be explicit. No physical approval from
+  synthetic input. Only the matching trace can resolve the replay comparison. Require a +15 ns
+  residual against the 80 ns prediction to fail agreement at 10 ns while the 95 ns peak passes the
+  100 ns ceiling. Reproduce the original prediction unchanged.
+- Documentation target: Reproduction guide in `docs/impl/current/qualification.md`.
+
+#### audit-qualification-spec
+
+- Serves: `engineering-qualification` -- [C16](../design/spec.md#c16---engineering-qualification-and-production-readiness)
+- Agent status: CLEAR
+- Requires: `verify-qualification`, `review-qualification-pilot`
+- Dependencies: Fresh reviewer with different model or reasoning effort and permitted evidence.
+- User-visible outcome: Engineers can see which execution and time-saving claims have evidence.
+- Scope boundary: All C16 profiles and exclusions. Defer code quality verdict.
+- Data and artifact paths: C16 records, fixtures and `docs/impl/current/qualification.md`.
+- Execution path: Independently trace each requirement and counterexample through the reports.
+  Substitute a partner while preserving its label. Recheck pilot conclusions against the manual
+  baseline.
+- Acceptance gates: Require reproducible results, missing rights denied and unsupported savings
+  withheld. Keep omitted requirements open.
+- Documentation target: Spec verdict and evidence in the task record.
+
+#### audit-qualification
+
+- Serves: `engineering-qualification` -- [C16](../design/spec.md#c16---engineering-qualification-and-production-readiness)
+- Agent status: CLEAR
+- Requires: `audit-qualification-spec`
+- Group audit: Use a fresh reviewer with a different model or effort for [both audits](../guide/delivery.md#independent-group-audits).
+- Dependencies: Independent reviewer with full group diff and spec verdict.
+- User-visible outcome: Teams can rely on scoped test recommendations and preserved history.
+- Scope boundary: Entire qualification group. Exclude production sign-off.
+- Data and artifact paths: Group diff, test evidence and task records.
+- Execution path: Verify spec fixes and inspect dependency coverage, unit lineage, uncertainty,
+  access revocation, restoration and tests for false passes.
+- Acceptance gates: Run `make ci-release` on audited contents. Require separate passing spec and
+  quality verdicts and verified fixes.
+- Documentation target: Index `docs/impl/current/qualification.md` under [Areas](current.md#areas)
+  and record both verdicts.
+
 ## Human-Assisted Tasks
 
 ### Project identity -- `project-identity`
@@ -1363,7 +1562,9 @@ Adapt this checkout to the approved product and generate a reviewable first impl
 - Data and artifact paths: `tests/fixtures/profiles/` and the task record.
 - Execution path: Agent prepares fixture descriptions from the specification including P3 age and
   outage limits. Engineering reviewer freezes digests, expected results, tolerances, cutoffs, seeds,
-  named hardware and resource limits.
+  named hardware and resource limits. Identify assumptions and synthetic replay origins. Use
+  independently derived expectations for software checks without waiting for terminal logs, field
+  limits or factory records.
 - Acceptance gates: Reject empty controls, missing numeric limits and implicit field claims. Require
   each approved manifest before scoring or changing its case.
 - Documentation target: Record the decision and update `docs/impl/current/profiles.md`.
@@ -1525,3 +1726,25 @@ Adapt this checkout to the approved product and generate a reviewable first impl
   on change.
 - Documentation target: Record both verdicts, index the verified page under
   [Areas](current.md#areas) and update `docs/impl/current/release.md`.
+
+### Engineering qualification -- `engineering-qualification`
+
+#### review-qualification-pilot
+
+- Serves: `engineering-qualification` -- [C16 evaluation](../design/spec.md#evaluation-and-limits)
+- Agent status: BLOCKED BY HUMAN
+- Requires: `verify-qualification`
+- Dependencies: Two engineering reviewers time their own work on synthetic cases. Agent prepares the
+  inputs and a blank worksheet. No field or factory measurements are required.
+- User-visible outcome: Programme leads can check whether targeted retest selection reduces
+  preparation time.
+- Scope boundary: Internal review method only. No live production release or economic estimate.
+- Data and artifact paths: `tests/fixtures/qualification/`, sanitised observations in the task record.
+- Execution path: Reviewers independently select affected checks manually before viewing the
+  generated reports. Record preparation time, manual joins, missed checks and disagreements on
+  equivalent cases. Include an incomplete dependency map.
+- Acceptance gates: Verify both lists against the frozen reference and require no missed mandatory
+  retest. Require review on missing mappings. Record slower or equal outcomes without claiming
+  acceleration. Missing reviewer timings keep the pilot open. Restrict any speed claim to the tested
+  workflow and cases.
+- Documentation target: Method and limitations in `docs/impl/current/qualification.md`.

@@ -17,5 +17,6 @@ decision. A record can name a plan task by ID because plan headings disappear on
 | --- | --- | --- |
 | 0001 | `create-or-audit-spec` | [Review](0001-project-identity-create-or-audit-spec.md) |
 | 0002 | `personalize-template-project` | [Personalisation](0002-project-identity-personalize-template-project.md) |
+| 0003 | `engineering-qualification` | [Design](0003-adhoc-engineering-qualification.md) |
 
-Next unused sequence is `0003`.
+Next unused sequence is `0004`.
