@@ -4,8 +4,8 @@
   customization and generation of the first product plan.
 - [Delivery](delivery.md) covers GitHub flow, contract and schema changes, compatibility,
   independent audits, the first release and a learning path for maintainers.
-- [Development](development.md) covers setup, commands, artifacts, CI parity, the starter identity,
-  documentation checks, and agent adapters that come with the template.
+- [Development](development.md) covers setup, commands, artifacts, CI parity, the
+  [HSN Kit commands](../impl/current/product-core.md), documentation checks and agent adapters.
 - [Planning workflow](planning-workflow.md) covers capability discovery, task lanes, ordering, the
   transition from forward plan to current state, and closing or reopening research questions.
 - [Task review](task-review.md) covers the independent review of each code task before acceptance:

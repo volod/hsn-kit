@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from agent_py.quality.plan_brief import task_brief
-from agent_py.quality.record_index import RECORDS_DIR, RECORDS_INDEX, index_findings, main
+from hsn_kit.quality.plan_brief import task_brief
+from hsn_kit.quality.record_index import RECORDS_DIR, RECORDS_INDEX, index_findings, main
 from tests.quality._plan_fixture import SPEC, write_project
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]

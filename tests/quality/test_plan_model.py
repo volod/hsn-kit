@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from agent_py.quality.plan_model import read_registry, read_tasks
+from hsn_kit.quality.plan_model import read_registry, read_tasks
 from tests.quality._plan_fixture import SPEC, plan_with, task_block, write_project
 
 

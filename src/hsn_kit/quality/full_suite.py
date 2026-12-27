@@ -8,8 +8,8 @@ from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from agent_py.quality.project_content import UNRELATED, ManifestError, content_digest, manifest
-from agent_py.quality.project_root import discover_project_root
+from hsn_kit.quality.project_content import UNRELATED, ManifestError, content_digest, manifest
+from hsn_kit.quality.project_root import discover_project_root
 
 _LOG = logging.getLogger(__name__)
 

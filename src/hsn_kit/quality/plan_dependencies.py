@@ -4,7 +4,7 @@ import re
 from collections import defaultdict
 from graphlib import CycleError, TopologicalSorter
 
-from agent_py.quality.plan_model import Task
+from hsn_kit.quality.plan_model import Task
 
 _TASK_ID = re.compile(r"`([a-z0-9][a-z0-9-]*)`")
 

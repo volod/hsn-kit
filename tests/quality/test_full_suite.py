@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from agent_py.quality.full_suite import (
+from hsn_kit.quality.full_suite import (
     PASS_FILE,
     START_FILE,
     FullSuite,

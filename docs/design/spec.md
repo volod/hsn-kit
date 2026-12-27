@@ -53,7 +53,7 @@ proprietary network.
 | Owner's Satellite IoT objective | Size infrastructure against useful delivery and support four separate demonstration programmes. | C10-C14 |
 | Owner's open ecosystem and English development rules | Interoperable contracts, partner participation and English engineering materials. | C15 and all interfaces |
 | Prior design, `Constellation_Lab_Architecture.md`, 2026-12-26 | Source of C01-C14, the workstation architecture, examples and proposed staging. Its relevant decisions are restated here. No external file is needed to interpret them. | Release boundary and review decisions |
-| Repository policy and starter capabilities | Govern development, review and task transitions. They establish the current implementation baseline. | Project identity and Capability Registry |
+| Repository policy and tooling | Govern development, review and task transitions. They establish the current implementation baseline. | Project identity and Capability Registry |
 
 An explicit owner requirement takes precedence over an example or tool default. The repository name
 is settled. Keep code, comments, identifiers, UI, schemas, fixtures, documentation and reports in
@@ -196,6 +196,14 @@ authority on every operation, including cached slices and derived exports. Unkno
 access. Offline mode disables scheduled and implicit downloads. Partner files are data, never
 executable plugins.
 
+### Repository boundaries
+
+The Python application in `src/hsn_kit/` owns validation, policy and job coordination. Keep
+versioned exchange schemas in `contracts/`, database revisions in `migrations/`, engine environments
+in `runners/` and the generated OpenAPI client in `web/`. The worker alone publishes result
+references. The [project rules](../../AGENTS.md#hsn-kit-boundaries) assign tests and dependency
+direction. Introduce each component with the task that uses it.
+
 ### Scenario and run contract
 
 A draft is editable. A revision is immutable. A run is one execution of a resolved revision. A trial
@@ -284,8 +292,8 @@ Use major versions for incompatible meanings, units or required fields. Add only
 fields within a compatible revision. A consumer rejects an unknown major version before mutating
 data. Describe each conversion, test a prior fixture, write a new revision and retain a readable
 original. Verify restoration from a backup before a destructive migration. No existing client
-compatibility contract has been supplied. Preserve the starter CLI and tooling until the identity
-task.
+compatibility contract has been supplied. Preserve the HSN Kit commands and Make entry points when
+extending the product.
 
 Use synthetic data in tracked tests. Enforce per-source import, retention, display and export
 permissions. Restrict files to the run workspace, bound archive expansion and record counts, redact
@@ -472,11 +480,10 @@ is fail. At 24 s, 1,184 of 1,200 also fails the aggregate test.
 
 ## Candidate capabilities
 
-These are design identifiers pending planning. C01-C14 preserve the earlier design references. C15
-makes partner interoperability independently testable. Keep the lowercase IDs here until the second
-setup task can add each approved registry row together with its work and audit. The scenario,
-evidence, permission and recovery rules apply to every capability. Each named reviewer evaluates
-both examples.
+The [registry](#capability-registry) maps the approved first release to work. C01-C15 retain their
+design references for traceability. C07 remains a later extension. The scenario, evidence,
+permission and recovery rules apply to every capability. Each named reviewer evaluates both
+examples.
 
 ### C01 - Catalogue and revisions
 
@@ -939,7 +946,7 @@ permissions remain open until their respective evaluations.
 
 ## Reproducible environment
 
-The starter uses Python 3.12 or newer, `pyproject.toml`, committed `uv.lock` and Make. Local
+HSN Kit uses Python 3.12 or newer, `pyproject.toml`, committed `uv.lock` and Make. Local
 development and GitHub Actions share the locked development environment and checks. Caches follow
 `DATA_DIR`. The shared helper uses `UV_LINK_MODE=copy` when cache and checkout reside on different
 filesystems.
@@ -954,23 +961,18 @@ environment.
 
 ## Project identity
 
-The owner created `volod/hsn-kit` for HSN Kit. The repository still exposes the starter Python
-package in `src/agent_py/`, its typed metadata and `agent-py info`. The display name, distribution,
-import path and both command names are reconciled during template personalisation. Proposed
-distribution and import names are `hsn-kit` and `hsn_kit`.
+[HSN Kit](https://github.com/volod/hsn-kit) is Hybrid Space Network Kit. Install the Python
+distribution `hsn-kit` and import `hsn_kit` from `src/hsn_kit/`. The product command is `hsn-kit`.
+The checkout planning command is `hsn-kit-plan`.
 
-The owner approved the [release boundary](#proposed-first-release),
-[candidate capabilities](#candidate-capabilities) and
-[evaluation criteria](#evaluation-and-owner-decisions) under the
-[project start guide](../guide/project-start.md).
+**Boundary.** Setup covers identity, layout, contributor steering and the reviewed first product
+plan. Product implementation waits for explicit owner approval of the reviewed setup and order. The
+[release boundary](#proposed-first-release) and
+[evaluation criteria](#evaluation-and-owner-decisions) remain those of approved revision 10.
 
-**Boundary.** The second task, `personalize-template-project`, owns renaming, layout, agent guidance
-and the first reviewed product plan. Product implementation follows separate approval of that task.
-
-**Evaluation.** Starter import and CLI identity must still agree and the build must produce a source
-distribution and wheel. An unresolved choice leaves the relevant decision open. After explicit
-specification acceptance, the normal completion transition must leave `personalize-template-project`
-as the next eligible human-assisted task.
+**Evaluation.** Verify `hsn-kit info` against the typed import and installed metadata. Check both
+entry points, the source archive, wheel, contributor instructions and active links. The plan must
+keep product tasks waiting until setup acceptance and expose eligible work after the transition.
 
 ## Documentation and planning integrity
 
@@ -996,17 +998,36 @@ specific reopening condition.
 
 ## Capability Registry
 
-The following shipped capabilities are documented in the [contributor guide](../guide/README.md).
-Retain their links while reviewing the proposed product. Add approved product capabilities with
-their first tasks, dependencies and evaluations in the next setup task. Keep them planned until the
-required audit passes and current-state documentation describes the implementation. Order hard
-dependencies first, then changes to evaluation inputs, required work and upstream capabilities.
+The three shipped rows describe development tools. The remaining rows cover shared contracts,
+first-release capabilities and their combined verification. The [forward plan](../impl/plan.md)
+follows this order within each lane. Each planned row needs its own evidence and independent audit.
+Regional estimates (C07) and physical programme milestones remain outside the initial software
+release.
 
 | # | Capability | Status | How it is evaluated | Implementation |
 | --- | --- | --- | --- | --- |
 | 1 | `reproducible-environment` | shipped | A fresh locked environment reaches the complete CI gate without manual repair | [Development guide](../guide/development.md) |
-| 2 | `project-identity` | shipped | Import, CLI, and distribution-build tests agree on the starter identity | [Starter identity](../guide/development.md#starter-identity) |
+| 2 | `project-identity` | shipped | Installed import, both commands, wheel and source archive agree on HSN Kit | [Product core](../impl/current/product-core.md) |
 | 3 | `documentation-integrity` | shipped | Link, registry-plan, lane, metadata, ordering, prerequisite, group audit, forward-language, closed-research, records-index and code-fence checks pass on fixtures and the repository tree | [Documentation checks](../guide/development.md#documentation-checks) |
+| 4 | `scenario-contracts` | planned | Equivalent drafts hash alike, invalid fields fail before scheduling and prior revisions survive conversion | - |
+| 5 | `reference-profiles` | planned | Frozen synthetic manifests specify expected counts, controls and resource limits before scoring | - |
+| 6 | `run-lifecycle` | planned | Concurrent submits create one run, stale workers lose publication and expired inputs block replay | - |
+| 7 | `catalogue-revisions` | planned | Two acquisitions retain one payload and lossless IDs, excluding post-cutoff data | - |
+| 8 | `orbital-geometry` | planned | Near and deep vectors meet 10 m and 0.01 m/s with LEO, MEO, GEO and refined passes | - |
+| 9 | `orbit-comparison` | planned | Nonempty matched passes meet state, elevation and time limits. A two-second shift fails | - |
+| 10 | `point-coverage` | planned | F1 gives 60 minutes and 55-60 under masking. Disconnected spacecraft never prove service | - |
+| 11 | `terminal-switching` | planned | Four F1 switches leave 3580 s. A 3 s alternative cannot complete 5 s acquisition | - |
+| 12 | `workload-ledger` | planned | F2 freezes 1200 observations, 76800 bytes and deterministic FIFO predictions before trace inspection | - |
+| 13 | `monitoring-delivery` | planned | P4 F3 gives 1140 timely and 1170 unique receipts. A hub substitution drops timely to 1139 | - |
+| 14 | `packet-simulation` | planned | F4 native, cut, loaded and Orekit-driven runs expose actual hops, waits, link changes and receipts | - |
+| 15 | `iot-dimensioning` | planned | F2 passes 60 and fails 61, F5 gives 900/700/1200/1160 and rejects device starvation | - |
+| 16 | `scenario-inputs` | planned | Equivalent edits agree. Two due clients fetch once and non-200 or invalid data suspend polling across restart | - |
+| 17 | `comparison-workspace` | planned | R1 and R2 selections agree offline across both views. F1 exports retain 3580 s at both speeds | - |
+| 18 | `orbital-relay-evidence` | planned | P1 traces consecutive ISLs and recovers in 3 s. Truncation at 14 s censors recovery | - |
+| 19 | `provider-interoperability` | planned | P2 records 2 s ready and 3 s to payload, and rejects the 5 s reverse transition | - |
+| 20 | `shared-pnt` | planned | P3 preserves -20 ns and 5 m for two consumers. Missing clock truth invalidates timing alone | - |
+| 21 | `adapter-conformance` | planned | Independent F3 reader agrees offline, P1-P4 reject unknown majors and P1/P3 bundles enforce scope | - |
+| 22 | `release-verification` | planned | A second planner locates 40 F5 misses offline. Authorised replay, performance and the full release matrix pass | - |
 
 ## Extending This Specification
 

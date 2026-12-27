@@ -41,7 +41,7 @@ task-local:
 	@$(LOCAL_PYTEST) --require-runs=task -m "not heavy" "@$$TASK_LIST"
 
 coverage: ## Run the unit tests and enforce the coverage floor
-	@"$(PY)" -m pytest $(PYTEST_CACHE) -m "$(UNIT_TESTS)" --cov=agent_py --cov-report=term-missing
+	@"$(PY)" -m pytest $(PYTEST_CACHE) -m "$(UNIT_TESTS)" --cov=hsn_kit --cov-report=term-missing
 
 complexity-gate: ## Fail on Radon D-or-worse or cognitive complexity above 15
 	@output="$$($(VENV)/bin/radon cc src tests -s -n D)"; \

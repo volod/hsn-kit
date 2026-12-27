@@ -5,10 +5,10 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from agent_py.quality.project_content import prose
-from agent_py.quality.task_policy import BOUNDARIES, FULL, LOCAL_ADAPTERS, UNITS
+from hsn_kit.quality.project_content import prose
+from hsn_kit.quality.task_policy import BOUNDARIES, FULL, LOCAL_ADAPTERS, UNITS
 
-SOURCE = "src/agent_py/"
+SOURCE = "src/hsn_kit/"
 
 
 @dataclass(frozen=True)

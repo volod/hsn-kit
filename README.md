@@ -1,50 +1,31 @@
-# Agent Python Project
+# HSN Kit
 
-A GitHub template for Python projects that use coding agents. It includes a typed starter package,
-an `agent-py` command, a locked development environment, and shared rules for planning,
-implementation, and verification.
+Hybrid Space Network Kit - Satellite constellation calculations, network modelling, Satellite IoT,
+PNT, and equipment integration
 
-## Start a project from this template
+HSN Kit aims to help a planner decide how many sensors a satellite service can support and which
+observations reach a consumer by deadline. The [approved specification](docs/design/spec.md)
+describes the experiments. Today the package exposes
+[identity and planning commands](docs/impl/current/product-core.md). Orbital calculations,
+simulations and the browser workspace remain in the [forward plan](docs/impl/plan.md).
 
-On GitHub, choose **Use this template** and then **Create a new repository**. Enter the new
-repository name and a short project description, then click **Create repository from template**.
-[GitHub template instructions](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template)
+## Run from a checkout
 
-With Git, Make, and uv installed, substitute your new repository's owner and name below.
+Install Git, Make and uv. From a Linux shell run
 
 ```bash
-git clone https://github.com/OWNER/REPO.git
-cd REPO
+git clone https://github.com/volod/hsn-kit.git
+cd hsn-kit
 make bootstrap
-make plan-status
+make doctor
+make run
+.venv/bin/hsn-kit-plan
 ```
 
-### Start with two owner decisions
-
-The [forward plan](docs/impl/plan.md) starts with two human-gated tasks. No agent task is ready
-yet. Bring an idea or an existing spec, one realistic example and a failure you want to avoid.
-Use the prompts below with Claude Code, Codex or another CLI. The
-[project start guide](docs/guide/project-start.md) includes optional gstack interviews and
-equivalent prompts without any installation.
-
-**1. Create or audit the spec.** Give your agent the source material and this request.
-
-> Read AGENTS.md and start create-or-audit-spec in docs/impl/plan.md. If I have only an idea,
-> interview me. Otherwise audit my draft and preserve confirmed decisions. Show me the first
-> release, exclusions, technical risks and passing and failing examples. Wait for my approval
-> before closing the task. Leave the package and product code alone.
-
-**2. Customize the project and generate the plan.** After accepting the spec, check that
-`make plan-status` offers the second task. Tell the agent how you want to work.
-
-> Read AGENTS.md and start personalize-template-project. Use the approved spec to propose the
-> identity, package layout, agent rules and review workflow. Adapt the template and generate
-> docs/impl/plan.md with ordered capability groups, human handoffs and independent audits.
-> Show me the verification results and first ready task. Wait for my approval before closing.
-> Stop before product implementation.
-
-After that, `make plan-status` ends with a short session prompt for the next ready task in each
-lane. `make agent` starts an interactive agent session on the next agent task.
+`make run` calls `.venv/bin/hsn-kit info` and reports `hsn-kit 0.1.0 (hsn_kit)`. Import
+`project_info` from `hsn_kit` for the same data in Python. The planner needs the checkout. Use
+`make plan-status` to check both lanes and `make plan-task TASK=<id>` to read the next contract and
+its prerequisites. Wait for explicit approval of the reviewed setup before starting product work.
 
 ## Learning path for maintainers
 
@@ -68,7 +49,7 @@ your understanding and choose improvements as the project grows.
 | --- | --- |
 | `make help` | List supported workflows |
 | `make bootstrap` | Create or update the locked development environment with Python 3.12, or with `PYTHON_VERSION=3.13` |
-| `make run` | Run the starter CLI |
+| `make run` | Show the installed HSN Kit identity |
 | `make test` | Run the unit test suite |
 | `make coverage` | Run tests with the coverage gate |
 | `make format` | Apply Ruff formatting and format changed Markdown |
@@ -123,7 +104,7 @@ Keep these files focused on their integration. [CLAUDE.md](CLAUDE.md), [GEMINI.m
 ## Layout
 
 ```text
-src/agent_py/              production package
+src/hsn_kit/              production package
 tests/                     unit and governance tests
 docs/design/               product specification
 docs/impl/plan.md          forward-only work

@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from agent_py.quality.plan_diff import PlanRevisionError, compare_plans, plan_diff_lines
-from agent_py.quality.plan_summary import main
+from hsn_kit.quality.plan_diff import PlanRevisionError, compare_plans, plan_diff_lines
+from hsn_kit.quality.plan_summary import main
 from tests.quality._plan_fixture import plan_with, task_block, write_project
 
 GIT_IDENTITY = {

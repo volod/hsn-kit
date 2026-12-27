@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from agent_py.quality.markdown_sections import read_sections
+from hsn_kit.quality.markdown_sections import read_sections
 
 
 def test_sections_carry_line_ranges_leads_and_subsections(tmp_path: Path) -> None:

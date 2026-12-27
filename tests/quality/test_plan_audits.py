@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from agent_py.quality.plan_integrity import integrity_findings
-from agent_py.quality.plan_summary import INVALID_PLAN_MESSAGE, summary_lines
+from hsn_kit.quality.plan_integrity import integrity_findings
+from hsn_kit.quality.plan_summary import INVALID_PLAN_MESSAGE, summary_lines
 from tests.quality._plan_fixture import plan_with, task_block, write_project
 
 

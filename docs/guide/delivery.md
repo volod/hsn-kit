@@ -99,7 +99,7 @@ run `make quality` and review CI. Record the owner's release decision separately
 Plan two final reviews per capability across both lanes. Use a specification audit task followed
 by a code quality audit task. Give only the last task the
 [Group audit field](planning-workflow.md#group-audits). For a small group both reviews can share
-one closing task with two explicit verdicts. The second starter task uses this form. Its reviewer
+one closing task with two explicit verdicts. The HSN Kit setup review uses this form. Its reviewer
 checks the spec against the owner's inputs and plan, then checks the customization diff and
 tooling. Future product behavior still needs its own audits.
 

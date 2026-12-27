@@ -14,7 +14,8 @@ change. Write behavior, modules, commands, and durable findings at the narrowest
 
 ## Areas
 
-No product areas yet. The tooling, starter identity, and documentation checks that come with the
-template are described in the [development guide](../guide/development.md). When the first area
-page is added under [`current/`](current/README.md), list it here in a table with one row per page:
-its link and what it owns.
+| Area | What it owns |
+| --- | --- |
+| [Product core](current/product-core.md) | Installed Python identity, diagnostics, plan command and distribution verification |
+
+For shared checks and workflows see the [development guide](../guide/development.md).

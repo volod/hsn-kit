@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from agent_py.quality.task_tests import ChangeError, changed_paths, task_tests
+from hsn_kit.quality.task_tests import ChangeError, changed_paths, task_tests
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -15,7 +15,7 @@ def test_prose_needs_no_test_but_executable_inputs_do() -> None:
     for path in (
         "docs/guide/templates/input.yaml",
         "tests/conftest.py",
-        "src/agent_py/new.py",
+        "src/hsn_kit/new.py",
         "tests/test_deleted.py",
         "pyproject.toml",
     ):
@@ -23,7 +23,7 @@ def test_prose_needs_no_test_but_executable_inputs_do() -> None:
 
 
 def test_unit_edit_and_changed_regression_need_no_unrelated_service() -> None:
-    choice = task_tests(ROOT, ["src/agent_py/quality/host.py", "tests/test_cli.py"])
+    choice = task_tests(ROOT, ["src/hsn_kit/quality/host.py", "tests/test_cli.py"])
     assert choice.units == ("tests/quality",)
     assert choice.files == ("tests/test_cli.py",)
     assert not choice.boundaries
@@ -48,7 +48,7 @@ def test_the_command_reads_edited_and_new_files_from_git(tmp_path: Path) -> None
 
 
 def test_a_missing_or_wrongly_marked_boundary_is_not_a_pass() -> None:
-    from agent_py.quality.task_tests import Selection
+    from hsn_kit.quality.task_tests import Selection
     from tests.task_gate import Probe
 
     case = "tests/service/test_transfer.py::test_rollback"

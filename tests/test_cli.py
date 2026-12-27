@@ -2,7 +2,7 @@ import logging
 
 import pytest
 
-from agent_py.cli import build_parser, main
+from hsn_kit.cli import build_parser, main
 
 
 def test_parser_selects_the_info_command() -> None:
@@ -13,8 +13,8 @@ def test_info_command_logs_the_project_identity(caplog) -> None:  # type: ignore
     caplog.set_level(logging.INFO)
 
     assert main(["info"]) == 0
-    assert "agent-python-project" in caplog.text
-    assert "agent_py" in caplog.text
+    assert "hsn-kit" in caplog.text
+    assert "hsn_kit" in caplog.text
 
 
 def test_a_missing_command_is_a_usage_error(capsys: pytest.CaptureFixture[str]) -> None:
@@ -22,4 +22,6 @@ def test_a_missing_command_is_a_usage_error(capsys: pytest.CaptureFixture[str]) 
         main([])
 
     assert stopped.value.code == 2
-    assert "required: command" in capsys.readouterr().err
+    error = capsys.readouterr().err
+    assert "usage: hsn-kit " in error
+    assert "required: command" in error

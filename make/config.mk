@@ -1,4 +1,4 @@
-# Shared variables and recipe helpers for agent-py make targets.
+# Shared variables and recipe helpers for hsn-kit make targets.
 VENV := $(PROJECT_ROOT)/.venv
 PY := $(VENV)/bin/python
 PYTHON_VERSION ?= 3.12

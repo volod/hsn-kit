@@ -1,10 +1,10 @@
 import re
 from pathlib import Path
 
-from agent_py.quality.host import GIB
-from agent_py.quality.plan_model import HUMAN_SECTION
-from agent_py.quality.plan_prompt import task_prompt
-from agent_py.quality.plan_summary import main, summary_lines
+from hsn_kit.quality.host import GIB
+from hsn_kit.quality.plan_model import HUMAN_SECTION
+from hsn_kit.quality.plan_prompt import task_prompt
+from hsn_kit.quality.plan_summary import main, summary_lines
 from tests.quality._plan_fixture import SPEC, plan_with, task_block, write_project
 
 

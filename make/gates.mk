@@ -17,7 +17,7 @@ ci-task: ## Check affected behavior and static rules, widening for shared inputs
 
 # The content that the full suite starts on; its pass holds only for that content.
 full-suite-start:
-	@"$(PY)" -m agent_py.quality.full_suite start --root "$(PROJECT_ROOT)" --data-dir "$(DATA_ROOT)"
+	@"$(PY)" -m hsn_kit.quality.full_suite start --root "$(PROJECT_ROOT)" --data-dir "$(DATA_ROOT)"
 
 .NOTPARALLEL: ci-release ci-full
 .PHONY: test-group
@@ -25,7 +25,7 @@ test-group: ## Require the project history when service tests exist
 	@$(LOCAL_PYTEST) --require-runs=group -m "$(INTEGRATION_TESTS)"
 
 ci-full: full-suite-start ci test-group ## Record service-free and group checks
-	@"$(PY)" -m agent_py.quality.full_suite record --root "$(PROJECT_ROOT)" --data-dir "$(DATA_ROOT)"
+	@"$(PY)" -m hsn_kit.quality.full_suite record --root "$(PROJECT_ROOT)" --data-dir "$(DATA_ROOT)"
 
 # Reuses a group pass that tested the same content, as ci-task does.
 .PHONY: group-gate

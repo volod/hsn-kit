@@ -1,9 +1,12 @@
 # From an idea to a first plan
 
-Use this with the two tasks in the [forward plan](../impl/plan.md) in a new checkout. Bring one
+This guide preserves the process behind the
+[HSN Kit scope review](../impl/records/0001-project-identity-create-or-audit-spec.md) and
+[setup](../impl/records/0002-project-identity-personalize-template-project.md). For active work use
+the [forward plan](../impl/plan.md). For a new scope review, reuse the questions below. Bring one
 realistic input, the result you want, a failure you cannot tolerate and any existing requirements.
-Redact sensitive examples. Name who can decide scope and who can approve external actions.
-For each task, follow [GitHub flow](delivery.md#one-task-on-github) and the
+Redact sensitive examples. Name who can decide scope and who can approve external actions. For each
+task, follow [GitHub flow](delivery.md#one-task-on-github) and the
 [record and acceptance rules](planning-workflow.md#record-file-naming).
 
 ## Approve the spec

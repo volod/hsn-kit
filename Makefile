@@ -1,4 +1,4 @@
-# Agent Python Project developer entrypoints. Targets live in make/*.mk, grouped by their `##@`
+# HSN Kit developer entrypoints. Targets live in make/*.mk, grouped by their `##@`
 # sections; `make help` lists them in include order.
 SHELL := /bin/bash
 PROJECT_ROOT := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))

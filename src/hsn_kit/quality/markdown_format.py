@@ -12,8 +12,8 @@ from typing import Any
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 
-from agent_py.quality.doc_links import documentation_files
-from agent_py.quality.project_root import discover_project_root
+from hsn_kit.quality.doc_links import documentation_files
+from hsn_kit.quality.project_root import discover_project_root
 
 _LOG = logging.getLogger(__name__)
 

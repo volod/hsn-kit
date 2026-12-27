@@ -1,4 +1,4 @@
-# AGENTS.md project rules
+# AGENTS.md project rules for HSN Kit
 
 This file is the canonical instruction source for every coding agent in this repository.
 Tool-specific files contain only integration-specific routing.
@@ -18,8 +18,8 @@ Tool-specific files contain only integration-specific routing.
 
 ## Code organization
 
-- Production Python lives under `src/agent_py/`; tests mirror it under `tests/`.
-- `src/agent_py/cli.py` owns command parsing. Domain behavior belongs in focused modules, not in
+- Production Python lives under `src/hsn_kit/`; tests mirror it under `tests/`.
+- `src/hsn_kit/cli.py` owns command parsing. Domain behavior belongs in focused modules, not in
   CLI handlers or top-level shell scripts.
 - Prefer cohesive modules and functions with small interfaces. Reuse existing code and avoid
   parallel implementations of one rule.
@@ -36,6 +36,27 @@ Tool-specific files contain only integration-specific routing.
 - `scripts/human/` holds [owner helpers](docs/guide/development.md#owner-helpers) such as
   `make gitct` and `make agent`. They are general tooling with plain names and no tests. Agents do
   not run them; they commit and push only when asked.
+
+## HSN Kit boundaries
+
+- Keep engineering materials, interfaces and reports in English. Use synthetic fixtures under
+  `tests/fixtures/`. Keep original source bytes and all restricted inputs outside Git.
+- Introduce paths only in their owning tasks. Version exchange schemas in `contracts/` and Python
+  validation in `src/hsn_kit/contracts/`. CLI, HTTP and scheduler adapters call application
+  services. Services use domain rules and storage or runner interfaces. Domain code must stay
+  independent of transports, databases, web clients and external engines.
+- Put PostgreSQL persistence in `src/hsn_kit/db/` with Alembic changes in `migrations/`. The worker
+  owns conditional publication. Isolate Orekit, Brahe and Hypatia under `runners/` behind versioned
+  files. The `web/` client consumes generated OpenAPI types and reads result slices. Keep
+  calculations with their data owners. Mirror Python behavior under `tests/` and keep native and
+  browser tests with their toolchains.
+- Local builds and checks use Make. Keep tests offline and preserve reproducible evidence under
+  `DATA_DIR`. Record commands, outcomes, skips, scope and independent verdicts. Require real pinned
+  executions for engine claims. Keep simulation, replay and physical evidence distinct.
+- Obtain separate approval before external or live actions, spending, partner contact, publication,
+  equipment use or handling restricted data. Custodians decide permission scope. Engineering
+  reviewers fix fixture and host limits before scoring. Only the owner can approve scope, the
+  reviewed plan and release. Passing a check grants no external authority.
 
 ## Tests and quality
 
@@ -71,8 +92,8 @@ Tool-specific files contain only integration-specific routing.
 ## Start work
 
 - Inspect `git status --short` and read the relevant specification, current docs, and tests.
-- For the starter tasks follow the [project start guide](docs/guide/project-start.md). Get owner
-  approval of the spec before customization and of the reviewed plan before product work.
+- The [approved design](docs/design/spec.md#architecture) sets product boundaries. Wait for the
+  owner to accept the reviewed setup and task order before starting product work.
 - For a named plan task, run `make plan-task TASK=<id>` first. It prints the task with the plan
   rules, dependencies and specification section, so do not read the whole plan or specification.
   Check its dependencies and acceptance gates and open a numbered
@@ -92,8 +113,8 @@ Tool-specific files contain only integration-specific routing.
   [task review](docs/guide/task-review.md) in a fresh subagent. This is a standing request from the
   project owner; do not ask again. Fix confirmed findings before the task leaves the plan.
 - Update the narrowest [current-state page](docs/impl/current.md) for changes to available behavior.
-  Keep verification methods and durable findings there. Tooling and checks that come with the
-  template are described in the [development guide](docs/guide/development.md).
+  Keep verification methods and durable findings there. Shared tooling and checks are described in
+  the [development guide](docs/guide/development.md).
 - For planned work, preserve the original task and capture acceptance evidence in its
   [task record](docs/impl/records/README.md). Remove accepted tasks from the
   [forward plan](docs/impl/plan.md), update dependent tasks and registry status as needed, and report

@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from agent_py.quality.host import GIB, WEAK_HOST_BYTES, is_weak, total_memory
+from hsn_kit.quality.host import GIB, WEAK_HOST_BYTES, is_weak, total_memory
 
 
 @pytest.mark.parametrize(

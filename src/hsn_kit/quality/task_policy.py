@@ -1,19 +1,19 @@
 """Map project behavior to suites as it is introduced. Unmapped inputs widen to the full gate."""
 
 FULL = (
-    "src/agent_py/quality/task_",
-    "src/agent_py/quality/project_",
-    "src/agent_py/quality/full_suite.py",
-    "src/agent_py/db/",
-    "src/agent_py/contracts/",
+    "src/hsn_kit/quality/task_",
+    "src/hsn_kit/quality/project_",
+    "src/hsn_kit/quality/full_suite.py",
+    "src/hsn_kit/db/",
+    "src/hsn_kit/contracts/",
     "contracts/",
 )
 UNITS = {
-    "src/agent_py/quality/": "tests/quality",
-    "src/agent_py/metadata.py": "tests/test_metadata.py",
-    "src/agent_py/cli.py": "tests/test_cli.py",
+    "src/hsn_kit/quality/": "tests/quality",
+    "src/hsn_kit/metadata.py": "tests/test_metadata.py",
+    "src/hsn_kit/cli.py": "tests/test_cli.py",
 }
-# Most specific prefix under src/agent_py/ first. For example, map "orders/" to
+# Most specific prefix under src/hsn_kit/ first. For example, map "orders/" to
 # ("tests/integration/test_orders.py::test_retry",). Its units live in tests/orders.
 BOUNDARIES: dict[str, tuple[str, ...]] = {}
 # Add the synthetic recovery history with the first service boundary.

@@ -1,6 +1,6 @@
 import pytest
 
-from agent_py.quality.markdown_fences import unclosed_fences, without_fences
+from hsn_kit.quality.markdown_fences import unclosed_fences, without_fences
 
 
 @pytest.mark.parametrize(

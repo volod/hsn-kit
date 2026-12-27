@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from agent_py.quality.doc_links import (
+from hsn_kit.quality.doc_links import (
     anchors,
     broken_links,
     definitions,
@@ -10,7 +10,7 @@ from agent_py.quality.doc_links import (
     link_targets,
     main,
 )
-from agent_py.quality.markdown_sections import heading_anchor
+from hsn_kit.quality.markdown_sections import heading_anchor
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 

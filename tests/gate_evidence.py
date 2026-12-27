@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from agent_py.quality.task_policy import BOUNDARIES, GROUP_CASES, LIVE_CASES, RELEASE_CASES
+from hsn_kit.quality.task_policy import BOUNDARIES, GROUP_CASES, LIVE_CASES, RELEASE_CASES
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
@@ -46,7 +46,7 @@ class Evidence:
                 self.missing.discard(case)
 
     def pytest_sessionfinish(self, session: pytest.Session, exitstatus: int) -> None:
-        # The starter has no service or scale tests. A configured tier must execute.
+        # There are no service or scale tests yet. A configured tier must execute.
         optional = (self.mode == "release" and not RELEASE_CASES) or (
             self.mode == "group" and not GROUP_CASES and not BOUNDARIES
         )

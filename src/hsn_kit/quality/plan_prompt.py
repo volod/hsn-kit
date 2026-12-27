@@ -5,7 +5,7 @@ A prompt names only the task ID and its lane. The agent reads the task itself wi
 adds one template.
 """
 
-from agent_py.quality.plan_model import AGENT_SECTION, HUMAN_SECTION
+from hsn_kit.quality.plan_model import AGENT_SECTION, HUMAN_SECTION
 
 AGENT_PROMPT = (
     "Implement plan task `{task}`. Run `make plan-task TASK={task}` and treat its output as the "

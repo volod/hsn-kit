@@ -5,14 +5,14 @@ from dataclasses import dataclass
 from difflib import get_close_matches
 from pathlib import Path
 
-from agent_py.quality.doc_links import link_targets
-from agent_py.quality.full_suite import AUDIT_COMMAND, is_covered
-from agent_py.quality.host import is_weak, total_memory
-from agent_py.quality.markdown_sections import Section, read_sections
-from agent_py.quality.plan_dependencies import prerequisites
-from agent_py.quality.plan_integrity import PLAN_DOC, SPEC_DOC, integrity_findings
-from agent_py.quality.plan_model import PLAN_SECTIONS, Task, read_tasks
-from agent_py.quality.record_index import RECORDS_DIR, next_sequence, record_sequences
+from hsn_kit.quality.doc_links import link_targets
+from hsn_kit.quality.full_suite import AUDIT_COMMAND, is_covered
+from hsn_kit.quality.host import is_weak, total_memory
+from hsn_kit.quality.markdown_sections import Section, read_sections
+from hsn_kit.quality.plan_dependencies import prerequisites
+from hsn_kit.quality.plan_integrity import PLAN_DOC, SPEC_DOC, integrity_findings
+from hsn_kit.quality.plan_model import PLAN_SECTIONS, Task, read_tasks
+from hsn_kit.quality.record_index import RECORDS_DIR, next_sequence, record_sequences
 
 SPEC_TEXT_LIMIT = 10_000
 """Characters above which a specification section with subsections is outlined, not printed."""

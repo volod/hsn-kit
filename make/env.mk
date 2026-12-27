@@ -18,11 +18,11 @@ doctor: ## Verify required tools, files, and the installed package
 	@command -v make >/dev/null
 	@test -f pyproject.toml -a -f uv.lock -a -f AGENTS.md
 	@$(REQUIRE_VENV)
-	@"$(PY)" -c 'import agent_py; print(agent_py.project_info().distribution)'
+	@"$(PY)" -c 'import hsn_kit; print(hsn_kit.project_info().distribution)'
 
-run: ## Run the starter project identity command
-	@test -x "$(VENV)/bin/agent-py" || { echo "ERROR: run 'make bootstrap' first"; exit 1; }
-	@"$(VENV)/bin/agent-py" info
+run: ## Show the installed HSN Kit identity
+	@test -x "$(VENV)/bin/hsn-kit" || { echo "ERROR: run 'make bootstrap' first"; exit 1; }
+	@"$(VENV)/bin/hsn-kit" info
 
 build: ## Build source and wheel distributions
 	@$(WITH_ENV) uv build

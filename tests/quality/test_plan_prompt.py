@@ -2,9 +2,9 @@ from pathlib import Path
 
 import pytest
 
-from agent_py.quality.plan_model import AGENT_SECTION, HUMAN_SECTION, PLAN_SECTIONS
-from agent_py.quality.plan_prompt import LANE_SECTIONS, PROMPT_TEMPLATES, task_prompt
-from agent_py.quality.plan_summary import main, summary_lines
+from hsn_kit.quality.plan_model import AGENT_SECTION, HUMAN_SECTION, PLAN_SECTIONS
+from hsn_kit.quality.plan_prompt import LANE_SECTIONS, PROMPT_TEMPLATES, task_prompt
+from hsn_kit.quality.plan_summary import main, summary_lines
 from tests.quality._plan_fixture import plan_with, task_block, write_project
 
 

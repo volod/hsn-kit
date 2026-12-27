@@ -11,9 +11,9 @@ from tempfile import TemporaryDirectory
 
 import pytest
 
-from agent_py.quality.full_suite import FULL_SUITE_COMMAND, is_covered
-from agent_py.quality.task_policy import LIVE_CASES, LOCAL_ADAPTERS
-from agent_py.quality.task_tests import ChangeError, Selection, adapters, changed_paths, task_tests
+from hsn_kit.quality.full_suite import FULL_SUITE_COMMAND, is_covered
+from hsn_kit.quality.task_policy import LIVE_CASES, LOCAL_ADAPTERS
+from hsn_kit.quality.task_tests import ChangeError, Selection, adapters, changed_paths, task_tests
 
 
 def _matches(node: str, selector: str) -> bool:
